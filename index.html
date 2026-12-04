@@ -738,5 +738,18 @@ function render(s){
   setTimeout(initCal,600);
 })();
 </script>
+    <script>
+document.addEventListener("click", function(e){
+  var b = e.target.closest("button");
+  if(!b) return;
+  var d = document.getElementById("lionu-drawer"), o = document.getElementById("lionu-drawer-overlay");
+  if(!d) return;
+  if(b.closest("header") && !b.textContent.trim().match(/Sair|Entrar|Novo/i) && b.getBoundingClientRect().left < 90){
+    d.classList.add("open"); d.style.transform="translateX(0)"; d.style.display="flex";
+    if(o){ o.classList.add("open"); o.style.display="block"; }
+  }
+}, true);
+    </script>
+    
 </body>
 </html>
