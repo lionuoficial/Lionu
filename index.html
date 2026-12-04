@@ -246,7 +246,7 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
           <span class="px-2 py-0.5 rounded-md text-[10px] uppercase font-bold bg-gold/15 text-gold border border-gold/30">Pro</span>
         </div>
       </div>
-      <button id="pout" type="button" class="bd rounded-xl px-4 py-2 text-sm font-medium hover:bg-white/10">Sair</button>
+      <button id="pout" onclick="event.preventDefault();event.stopPropagation();try{localStorage.clear();sessionStorage.clear();}catch(e){}document.body.classList.remove('in-app');document.documentElement.classList.remove('in-app');try{if(window.sb&&window.sb.auth)window.sb.auth.signOut({scope:'local'});}catch(e){}try{if(typeof render==='function')render(null);}catch(e){}window.scrollTo(0,0);"  onclick="event.preventDefault();event.stopPropagation();try{Object.keys(localStorage).forEach(function(k){localStorage.removeItem(k)});sessionStorage.clear();}catch(e){}document.body.classList.remove('in-app');document.documentElement.classList.remove('in-app');try{if(window.sb&&window.sb.auth)window.sb.auth.signOut({scope:'local'});}catch(e){}try{if(typeof render==='function')render(null);}catch(e){}window.location.hash='';window.scrollTo(0,0);"  type="button" class="bd rounded-xl px-4 py-2 text-sm font-medium hover:bg-white/10">Sair</button>
     </div>
   </div>
   <div id="lionu-drawer-overlay" onclick="lionuToggleMenu(false)"></div>
