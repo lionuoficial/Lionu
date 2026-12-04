@@ -685,9 +685,79 @@ function render(s){
     if(!am.classList.contains('hidden'))closeAuth();
     window.scrollTo(0,0);
     load();
-  }
-}
-
+  af.onsubmit=async e=>{e.preventDefault();if(!sb)return msg(noSb);
+const email=$('#ae').value.trim(),pw=$('#ap').value,nome=$('#an').value.trim(),tipo=(af.querySelector('[name=tp]:checked')||{}).value||'cliente';
+if(!/^\S+@\S+\.\S+$/.test(email))return msg('Digite um e-mail válido.');
+if(pw.length<8)return msg('A senha precisa ter pelo menos 8 caracteres.');
+if(mode==='signup'&&!nome)return msg('Digite seu nome.');
+const btn=$('#sbm');btn.disabled=true;msg('Aguarde...',true);
+try{
+if(mode==='signup'){const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{nome,tipo},emailRedirectTo:back}});if(error)msg(tr(error.message));else if(data.session)msg('');else msg('Enviamos um e-mail de confirmação. Confirme e depois entre.',true);}
+else{const{error}=await sb.auth.signInWithPassword({email,password:pw});if(error)msg(tr(error.message));else msg('');}
+}catch(x){msg('Sem conexão. Tente de novo.');}btn.disabled=false;};
+$('#gg').onclick=async()=>{if(!sb)return msg(noSb);const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:back}});if(error)msg(tr(error.message));};
+$('#fg').onclick=async()=>{if(!sb)return msg(noSb);const email=$('#ae').value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return msg('Digite seu e-mail acima primeiro.');const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:back});if(error)msg(tr(error.message));else msg('Enviamos um link para criar uma nova senha.',true);};
+$('#out').onclick=async()=>{if(sb)await sb.auth.signOut();closeAuth();setMode('login');};
+if($('#pout'))$('#pout').onclick=async()=>{if(sb)await sb.auth.signOut();render(null);};
+if(sb){sb.auth.getSession().then(({data})=>render(data.session));sb.auth.onAuthStateChange((_,s)=>render(s));}
+const TB=['inicio','produtos','vendas','saques'],BRL=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function tab(t){TB.forEach(x=>{const el=$('#t-'+x);if(el)el.classList.toggle('hidden',x!==t);});document.querySelectorAll('[id^="t-ext-"]').forEach(el=>el.classList.add('hidden'));$$('.pb').forEach(b=>b.className='pb shrink-0 rounded-xl px-4 py-2 text-sm '+(b.dataset.t===t?'bg-gold text-ink font-bold':'bd text-mute'));}
+$$('.pb').forEach(b=>b.onclick=()=>tab(b.dataset.t));tab('inicio');
+function fill(sel,rows,empty){const n=$(sel);if(!n)return;n.textContent='';if(!rows.length){const p=document.createElement('p');p.className='text-sm text-mute bd rounded-2xl bg-card p-5';p.textContent=empty;n.appendChild(p);return;}rows.forEach(r=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');d.className='bd rounded-2xl bg-card p-4 flex justify-between gap-3 text-sm';b.className='text-mute text-right';a.textContent=r[0];b.textContent=r[1];d.append(a,b);n.appendChild(d);});}
+async function load(){if(!sb||!cur)return;try{const[a,b]=await Promise.all([sb.from('produtos').select('*').order('created_at',{ascending:false}),sb.from('vendas').select('*').order('created_at',{ascending:false})]);const P=a.data||[],V=(b.data||[]).filter(v=>v.status==='aprovada'),mp={};P.forEach(p=>mp[p.id]=p.nome);const fat=V.reduce((s,v)=>s+Number(v.valor),0);if($('#m-fat'))$('#m-fat').textContent=BRL(fat);if($('#m-ven'))$('#m-ven').textContent=V.length;if($('#m-tk'))$('#m-tk').textContent=BRL(V.length?fat/V.length:0);if($('#m-pr'))$('#m-pr').textContent=P.length;const vr=V.map(v=>[mp[v.produto_id]||'Produto',BRL(Number(v.valor))+' • '+new Date(v.created_at).toLocaleDateString('pt-BR')]);fill('#lp',P.map(p=>[p.nome,p.tipo+' • '+BRL(Number(p.preco))]),'Nenhum produto ainda.');fill('#lv',vr,'Nenhuma venda ainda.');fill('#li',vr.slice(0,5),'Nenhuma venda ainda.');}catch(x){}}
+function pmsg(t,ok){const m=$('#pm');if(!m)return;m.textContent=t;m.className='sm:col-span-2 text-sm min-h-[1.25rem] '+(ok?'text-gold':'text-red-400');}
+if($('#pf'))$('#pf').onsubmit=async e=>{e.preventDefault();if(!sb||!cur)return;const nome=$('#pnm').value.trim(),preco=parseFloat($('#ppr').value.replace(',','.'));if(!nome)return pmsg('Digite o nome do produto.');if(!(preco>0))return pmsg('Digite um preço maior que zero.');const{error}=await sb.from('produtos').insert({nome,preco,tipo:$('#ptp').value,descricao:$('#pds').value.trim()});if(error)return pmsg('Não foi possível salvar.');pmsg('Produto cadastrado!',1);$('#pf').reset();load();};
+if($('#sp'))$('#sp').onclick=()=>{const p=$('#ap'),h=p.type==='password';p.type=h?'text':'password';$('#sp').textContent=h?'Ocultar':'Mostrar';};
+</script>
+<style>
+#lionu-drawer.open { transform: translateX(0) !important; display: flex !important; }
+#lionu-drawer-overlay.open { display: block !important; opacity: 1 !important; pointer-events: auto !important; }
+</style>
+<script>
+(function(){
+  window.lionuToggleMenu=function(o){
+    var d=document.getElementById("lionu-drawer"),v=document.getElementById("lionu-drawer-overlay");
+    if(d){d.classList.toggle("open",!!o);d.style.transform=o?"translateX(0)":"";if(o)d.style.display="flex";}
+    if(v){v.classList.toggle("open",!!o);v.style.display=o?"block":"";}
+  };
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    var d=document.getElementById("lionu-drawer");if(!d||d.contains(b))return;
+    var r=b.getBoundingClientRect();
+    if(r.top<110&&r.left<90&&r.width>20&&r.width<80&&!b.textContent.trim().match(/Sair|Entrar|Novo/i)){
+      e.preventDefault();e.stopPropagation();window.lionuToggleMenu(true);
+    }
+  },true);
+  var M=["JANEIRO","FEVEREIRO","MARCO","ABRIL","MAIO","JUNHO","JULHO","AGOSTO","SETEMBRO","OUTUBRO","NOVEMBRO","DEZEMBRO"],W=["D","S","T","Q","Q","S","S"],Y=2026,m=0,d=15;
+  var P=[42,58,51,74,65,82,70,88,79,92,85,96],S=[28,36,32,48,40,55,45,60,52,64,58,70];
+  function dim(y,mo){return new Date(y,mo+1,0).getDate();}
+  function pct(mo,da){return((mo*17+da*23)%81)+15;}
+  function initCal(){
+    var btn=document.getElementById("l-cal-toggle-btn");if(!btn)return;
+    var ar=document.getElementById("l-cal-arrow");
+    if(!ar){btn.innerHTML='Calendario <span id="l-cal-arrow" style="display:inline-block;transition:.25s;margin-left:4px">&#8964;</span>';ar=document.getElementById("l-cal-arrow");}
+    var od=document.getElementById("l-cal-dropdown");if(od)od.style.display="none";
+    var box=document.getElementById("lionu-cal-box-2026");
+    if(!box){
+      box=document.createElement("div");box.id="lionu-cal-box-2026";
+      box.style.cssText="display:none;margin:14px 0;background:linear-gradient(180deg,#171512,#0E0D0B);border:1px solid rgba(212,175,55,.38);border-radius:18px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.65)";
+      box.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.25);border-radius:12px;padding:8px 12px;margin-bottom:12px"><button type="button" id="lc-p" style="background:rgba(0,0,0,.4);border:1px solid rgba(212,175,55,.35);color:#F5D061;width:30px;height:30px;border-radius:9px;font-weight:900;font-size:16px">&#8249;</button><div style="text-align:center"><div id="lc-t" style="color:#F5D061;font-weight:800;font-size:14px;letter-spacing:1.2px"></div><div id="lc-s" style="color:#A1A1AA;font-size:11px"></div></div><button type="button" id="lc-n" style="background:rgba(0,0,0,.4);border:1px solid rgba(212,175,55,.35);color:#F5D061;width:30px;height:30px;border-radius:9px;font-weight:900;font-size:16px">&#8250;</button></div><div id="lc-g" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px"></div><div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:11px;color:#D4AF37"><span id="lc-sl"></span><span id="lc-pl" style="background:rgba(212,175,55,.16);padding:3px 8px;border-radius:99px;font-weight:700"></span></div>';
+      var db=document.getElementById("l-dual-bars");if(db&&db.parentNode)db.parentNode.insertBefore(box,db);
+      document.getElementById("lc-p").onclick=function(e){e.stopPropagation();m=(m+11)%12;var mx=dim(Y,m);if(d>mx)d=mx;upd();};
+      document.getElementById("lc-n").onclick=function(e){e.stopPropagation();m=(m+1)%12;var mx=dim(Y,m);if(d>mx)d=mx;upd();};
+    }
+    btn.onclick=function(e){e.preventDefault();e.stopPropagation();var c=box.style.display==="none";box.style.display=c?"block":"none";if(ar)ar.style.transform=c?"rotate(180deg)":"rotate(0deg)";if(c)upd();};
+    function upd(){
+      var td=dim(Y,m),pc=pct(m,d),fw=new Date(Y,m,1).getDay();
+      document.getElementById("lc-t").textContent=M[m]+" "+Y;document.getElementById("lc-s").textContent=td+" dias • Toque em um dia";
+      document.getElementById("lc-sl").textContent="Dia "+(d<10?"0":"")+d+"/"+((m+1)<10?"0":"")+(m+1)+"/"+Y;document.getElementById("lc-pl").textContent="Vendas: "+pc+"%";
+      var tip=document.getElementById("l-bar-tip");if(tip)tip.textContent=M[m]+": "+td+" dias • Dia "+d+" ("+pc+"%)";
+      var g=document.getElementById("lc-g");g.innerHTML="";
+      for(var w=0;w<7;w++){var wh=document.createElement("div");wh.textContent=W[w];wh.style.cssText="text-align:center;font-size:11px;font-weight:800;padding:4px 0;color:"+((w===0||w===6)?"#D4AF37":"#E5E5EA");g.appendChild(wh);}
+      for(var e=0;e<fw;e++){var em=document.createElement("div");em.style.height="32px";g.appendChild(em);}
+      for(var i=1;i<=td;i++){(function(dn){var wd=(fw+dn-1)%7,wk=(wd===0||wd===6),sl=(dn===d),b=document.createElement("button");b.type="button";b.textContent=dn;b.style.cssText="height:32px;border-radius:9px;font-size:12px;display:flex;align-items:center;justify-content:center;"+(sl?"border:1px solid #F5D061;background:linear-gradient(135deg,#F5D061,#C59B27);color:#111;font-weight:900;box-shadow:0 0 10px rgba(245,208,97,.5)":"border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.03);font-weight:600;color:"+(wk?"#B89B45":"#F4F4F5"));b.onclick=function(ev){ev.stopPropagation();d=dn;upd();};g.appendChild(b);})(i);}
+      var db=document.getElementById("l-dual-bars");
+                                                           
 </script>
 <style>
 #lionu-drawer.open { transform: translateX(0) !important; display: flex !important; }
