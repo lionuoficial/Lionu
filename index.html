@@ -289,88 +289,98 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
     </div>
     <p id="perr" class="hidden mt-4 bd rounded-xl bg-card p-4 text-sm text-gold">As tabelas ainda nao existem no Supabase. Rode o SQL de criacao para ver seus dados.</p>
 
-    <section id="t-inicio" class="mt-5 space-y-4">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div onclick="lionuGoTab('saques')" class="cursor-pointer l-card-gold rounded-2xl p-5"><div class="flex items-center justify-between"><p class="text-xs font-bold opacity-80">Faturamento</p><span class="w-6 h-6 rounded-full bg-black/20 flex items-center justify-center text-xs font-extrabold">$</span></div><p id="m-fat" class="text-2xl font-extrabold mt-2">R$ 0,00</p></div>
-        <div onclick="lionuGoTab('vendas')" class="cursor-pointer l-card bd rounded-2xl bg-card p-5"><div class="flex items-center justify-between"><p class="text-xs text-mute">Vendas</p><span class="text-gold text-sm font-bold">&#9733;</span></div><p id="m-ven" class="text-2xl font-extrabold mt-2">0</p></div>
-        <div onclick="lionuGoTab('vendas')" class="cursor-pointer l-card bd rounded-2xl bg-card p-5"><div class="flex items-center justify-between"><p class="text-xs text-mute">Ticket medio</p><span class="text-gold text-sm font-bold">&#9650;</span></div><p id="m-tk" class="text-2xl font-extrabold mt-2">R$ 0,00</p></div>
-        <div onclick="lionuGoTab('produtos')" class="cursor-pointer l-card bd rounded-2xl bg-card p-5"><div class="flex items-center justify-between"><p class="text-xs text-mute">Produtos</p><span class="text-gold text-sm font-bold">&#9881;</span></div><p id="m-pr" class="text-2xl font-extrabold mt-2">0</p></div>
+    <section id="t-inicio" class="mt-4 space-y-4">
+  <!-- Card Principal Faturamento Luxuoso -->
+  <div class="rounded-2xl p-4 relative overflow-hidden border border-yellow-500/30 shadow-xl" style="background:linear-gradient(135deg, rgba(212,175,55,0.22) 0%, rgba(20,20,22,0.95) 70%);">
+    <div class="flex items-center justify-between mb-1">
+      <span class="text-xs font-semibold text-yellow-200/80 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Faturamento Líquido
+      </span>
+      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300 border border-yellow-500/30">PIX INSTANTÂNEO</span>
+    </div>
+    <div id="fat" class="text-3xl font-black text-white tracking-tight my-1">R$ 0,00</div>
+    <div class="flex items-center justify-between text-[11px] text-mute pt-2 border-t border-white/10 mt-2">
+      <span>Disponível para saque imediato</span>
+      <button onclick="document.querySelector('[data-t=saques]').click()" class="text-yellow-400 font-bold hover:underline">Sacar →</button>
+    </div>
+  </div>
+
+  <!-- 3 Mini Cards Lado a Lado -->
+  <div class="grid grid-cols-3 gap-2.5">
+    <div class="rounded-xl p-3 bg-white/[0.03] border border-white/10">
+      <p class="text-[10px] text-mute font-semibold uppercase">Vendas</p>
+      <p id="vnd" class="text-lg font-extrabold text-white mt-0.5">0</p>
+      <p class="text-[10px] text-emerald-400 mt-0.5">Aprovadas</p>
+    </div>
+    <div class="rounded-xl p-3 bg-white/[0.03] border border-white/10">
+      <p class="text-[10px] text-mute font-semibold uppercase">Ticket Médio</p>
+      <p id="tkt" class="text-lg font-extrabold text-white mt-0.5">R$ 0</p>
+      <p class="text-[10px] text-yellow-400/80 mt-0.5">Por pedido</p>
+    </div>
+    <div class="rounded-xl p-3 bg-white/[0.03] border border-white/10">
+      <p class="text-[10px] text-mute font-semibold uppercase">Produtos</p>
+      <p id="prd" class="text-lg font-extrabold text-white mt-0.5">0</p>
+      <p class="text-[10px] text-mute mt-0.5">Ativos</p>
+    </div>
+  </div>
+
+  <!-- Grafico de Desempenho Real 12 Meses -->
+  <div class="rounded-2xl p-4 bg-white/[0.03] border border-white/10">
+    <div class="flex items-center justify-between mb-2">
+      <div>
+        <h2 class="text-sm font-bold text-white">Desempenho de Vendas</h2>
+        <p id="lionu-chart-info" class="text-[11px] text-yellow-400 font-medium">Aguardando primeira venda</p>
       </div>
+      <span id="lionu-chart-badge" class="text-[11px] font-bold text-mute bg-white/5 px-2.5 py-1 rounded-lg border border-white/10">12 Meses</span>
+    </div>
+    <div class="relative h-28 w-full pt-3">
+      <svg id="lionu-chart-svg" viewBox="0 0 330 85" class="w-full h-full overflow-visible">
+        <defs>
+          <linearGradient id="lionuGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d4af37" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#d4af37" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        <line x1="0" y1="78" x2="330" y2="78" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <path id="lionu-chart-area" d="M0,78 L330,78 L330,85 L0,85 Z" fill="url(#lionuGrad)"/>
+        <path id="lionu-chart-line" d="M0,78 L30,78 L60,78 L90,78 L120,78 L150,78 L180,78 L210,78 L240,78 L270,78 L300,78 L330,78" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g id="lionu-chart-dots"></g>
+      </svg>
+    </div>
+    <div class="grid grid-cols-12 text-center text-[9px] text-mute mt-1 pt-2 border-t border-white/5">
+      <span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span>
+      <span>Jul</span><span>Ago</span><span>Set</span><span>Out</span><span>Nov</span><span>Dez</span>
+    </div>
+  </div>
 
-      <div class="grid lg:grid-cols-3 gap-4">
-        <div class="lg:col-span-2 space-y-4">
-          <div class="l-card bd rounded-2xl bg-card p-5">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <div><h2 class="text-sm font-bold">Resultados Mensais (Jan - Dez)</h2><p id="l-bar-tip" class="text-xs text-gold font-semibold mt-0.5">Dezembro: 31 dias &bull; Toque nos meses</p></div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="lionuToggleCalBox()" id="l-cal-toggle-btn" title="Abrir Calendario" class="bd bg-ink hover:border-gold/60 text-gold font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition-all">
-                  <span>Calendario</span>
-                  <svg id="l-cal-arrow" class="transition-transform duration-200" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                </button>
-                <button type="button" onclick="lionuGoTab('vendas')" class="bg-gold text-ink font-bold text-xs px-3 py-1.5 rounded-lg">Vendas</button>
-              </div>
-            </div>
-            <div id="l-cal-dropdown" class="hidden mb-3 p-3.5 rounded-2xl bg-ink/95 bd border-gold/30">
-              <div class="flex items-center justify-between mb-2.5">
-                <button type="button" onclick="lionuChangeMonth(-1)" class="bd rounded-lg px-2.5 py-1 text-xs font-bold hover:border-gold/50">&lt;</button>
-                <div class="text-center">
-                  <span id="l-cal-month-title" class="text-xs font-extrabold text-gold uppercase tracking-wide">Dezembro 2026</span>
-                  <span id="l-cal-days-count" class="block text-[10px] text-mute">31 dias neste mes</span>
-                </div>
-                <button type="button" onclick="lionuChangeMonth(1)" class="bd rounded-lg px-2.5 py-1 text-xs font-bold hover:border-gold/50">&gt;</button>
-              </div>
-              <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-mute mb-1"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
-              <div id="l-cal-grid-12" class="grid grid-cols-7 gap-1 text-center"></div>
-            </div>
-            <div id="l-dual-bars" class="h-32 flex items-end justify-between gap-1 sm:gap-1.5 pt-4 border-b border-white/10"></div>
-            <div class="flex justify-between text-[9px] sm:text-[10px] text-mute pt-2"><span>JAN</span><span>FEV</span><span>MAR</span><span>ABR</span><span>MAI</span><span>JUN</span><span>JUL</span><span>AGO</span><span>SET</span><span>OUT</span><span>NOV</span><span>DEZ</span></div>
-          </div>
+  <!-- Barra de Meta Compacta -->
+  <div class="rounded-2xl p-4 bg-white/[0.03] border border-white/10">
+    <div class="flex items-center justify-between text-xs mb-2">
+      <span class="font-bold text-white">Meta de Faturamento</span>
+      <span class="text-yellow-400 font-bold">R$ 0 / R$ 10.000</span>
+    </div>
+    <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+      <div class="h-full rounded-full" style="width:8%;background:linear-gradient(90deg,#d4af37,#f5d061);"></div>
+    </div>
+    <div class="flex items-center justify-between text-[11px] text-mute mt-2.5">
+      <span>Taxa plataforma: <strong class="text-white">0%</strong></span>
+      <button onclick="lionuOpenExt('links')" class="text-yellow-400 font-semibold hover:underline">Gerenciar Ofertas →</button>
+    </div>
+  </div>
 
-          <div class="l-card bd rounded-2xl bg-card p-5 grid sm:grid-cols-2 gap-4 items-center">
-            <div>
-              <div class="flex items-center gap-3 text-[11px] text-mute mb-2"><span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-gold inline-block"></i> Receita</span><span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-white inline-block"></i> Tráfego</span></div>
-              <div class="overflow-hidden rounded-xl"><svg viewBox="0 0 220 80" class="w-full h-24">
-                <defs>
-                  <linearGradient id="lgold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4af37" stop-opacity="0.65"/><stop offset="100%" stop-color="#d4af37" stop-opacity="0.02"/></linearGradient>
-                  <linearGradient id="ltraf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.0"/></linearGradient>
-                </defs>
-                <g class="l-wave-traf">
-  <path id="l-traf-area" d="M0,74 L220,74 L220,80 L0,80 Z" fill="url(#ltraf)"/>
-  <path id="l-traf-line" d="M0,74 L220,74" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-</g>
-<g class="l-wave-gold">
-  <path id="l-gold-area" d="M0,74 L220,74 L220,80 L0,80 Z" fill="url(#lgold)"/>
-  <path id="l-gold-line" d="M0,74 L220,74" fill="none" stroke="#F5D061" stroke-width="2.5" stroke-linecap="round"/>
-</g>
-</svg></div>
-            </div>
-            <div>
-              <div class="flex items-center justify-between text-xs font-bold mb-2"><span>Agenda Lionu</span><span id="l-cal-status" class="text-gold text-[11px]">Dia 15 marcado</span></div>
-              <div id="l-mini-cal" class="grid grid-cols-7 gap-1 text-center text-mute"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="l-card bd rounded-2xl bg-card p-5 flex flex-col items-center justify-between text-center">
-          <div class="w-full flex items-center justify-between"><h2 class="text-sm font-bold">Progresso Meta</h2><span class="text-xs text-gold font-bold">Lionu</span></div>
-          <div class="relative w-32 h-32 my-4 flex items-center justify-center">
-            <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
-              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3.5"/>
-              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#d4af37" stroke-width="3.5" id="l-meta-ring" stroke-dasharray="0, 100" stroke-linecap="round"/>
-            </svg>
-            <span id="l-meta-pct" class="absolute text-2xl font-extrabold text-gold">0%</span>
-          </div>
-          <div class="w-full space-y-2 text-xs text-mute border-t border-white/10 pt-3 mb-4">
-            <div class="flex justify-between"><span>Checkout Ativo</span><span class="text-white font-semibold">Sim</span></div>
-            <div class="flex justify-between"><span>Taxa Plataforma</span><span class="text-gold font-semibold">10%</span></div>
-            <div class="flex justify-between"><span>Saque Pix</span><span class="text-white font-semibold">Tempo máx. 24h</span></div>
-          </div>
-          <button type="button" onclick="lionuGoTab('produtos')" class="w-full bg-gold text-ink font-extrabold text-xs py-3 rounded-xl">Gerenciar Ofertas</button>
-        </div>
-      </div>
-
-      <div><div class="flex items-center justify-between"><h2 class="text-lg font-bold">Ultimas vendas</h2><button type="button" onclick="lionuGoTab('vendas')" class="text-xs font-semibold text-gold">Ver todas &rarr;</button></div><div id="li" class="mt-3 space-y-2.5"></div></div>
-    </section>
+  <!-- Ultimas Vendas -->
+  <div class="rounded-2xl p-4 bg-white/[0.03] border border-white/10">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-sm font-bold text-white">Últimas Vendas</h2>
+      <button onclick="document.querySelector('[data-t=vendas]').click()" class="text-xs font-bold text-yellow-400 hover:underline">Ver todas →</button>
+    </div>
+    <div id="uv" class="text-xs text-mute py-4 text-center rounded-xl bg-black/20 border border-white/5">
+      Nenhuma venda registrada ainda. Compartilhe seu link para começar!
+    </div>
+  </div>
+  <div class="hidden"><span id="m-fat" class="hidden"></span><span id="m-ven" class="hidden"></span><span id="m-tk" class="hidden"></span><span id="m-pr" class="hidden"></span><span id="l-bar-tip" class="hidden"></span><span id="l-cal-toggle-btn" class="hidden"></span><span id="l-cal-arrow" class="hidden"></span><span id="l-cal-dropdown" class="hidden"></span><span id="l-cal-month-title" class="hidden"></span><span id="l-cal-days-count" class="hidden"></span><span id="l-cal-grid-12" class="hidden"></span><span id="l-dual-bars" class="hidden"></span><span id="lgold" class="hidden"></span><span id="ltraf" class="hidden"></span><span id="l-traf-area" class="hidden"></span><span id="l-traf-line" class="hidden"></span><span id="l-gold-area" class="hidden"></span><span id="l-gold-line" class="hidden"></span><span id="l-cal-status" class="hidden"></span><span id="l-mini-cal" class="hidden"></span><span id="l-meta-ring" class="hidden"></span><span id="l-meta-pct" class="hidden"></span><span id="li" class="hidden"></span></div>
+</section>
 <section id="t-produtos" class="mt-6"><form id="pf" class="l-card l-card l-card bd rounded-3xl bg-card p-6 border-t-2 border-t-gold/40 border-t-2 border-t-gold/40 border-t-2 border-t-gold/40 grid sm:grid-cols-2 gap-4" novalidate>
 <div><label for="pnm" class="text-sm text-mute">Nome do produto</label><input id="pnm" class="w-full bg-ink bd rounded-xl px-4 py-3 mt-1 text-base"></div>
 <div><label for="ppr" class="text-sm text-mute">Preço (R$)</label><input id="ppr" inputmode="decimal" class="w-full bg-ink bd rounded-xl px-4 py-3 mt-1 text-base" placeholder="97,00"></div>
@@ -753,5 +763,57 @@ document.addEventListener("click", function(e){
 }, true);
     </script>
     
+<script>
+window.atualizarGraficoLionu = function(vendas) {
+  const meses = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+  const totais = new Array(12).fill(0);
+  const ultimoDia = new Array(12).fill(null);
+
+  (vendas || []).forEach(v => {
+    const st = (v.status || "").toLowerCase();
+    if (st && st !== "aprovado" && st !== "pago" && st !== "paid") return;
+    const d = new Date(v.created_at || Date.now());
+    const m = d.getMonth();
+    const val = Number(v.valor || v.preco || 0);
+    totais[m] += val;
+    ultimoDia[m] = { dia: d.getDate(), mes: meses[m], valor: val };
+  });
+
+  const max = Math.max(...totais, 0);
+  const pts = totais.map((val, i) => {
+    const x = i * 30;
+    const y = max > 0 ? Math.round(78 - (val / max) * 62) : 78;
+    return { x, y, val, info: ultimoDia[i] };
+  });
+
+  const lineD = pts.map((p, i) => (i === 0 ? "M" : "L") + p.x + "," + p.y).join(" ");
+  const areaD = lineD + " L330,85 L0,85 Z";
+  const lineEl = document.getElementById("lionu-chart-line");
+  const areaEl = document.getElementById("lionu-chart-area");
+  const dotsEl = document.getElementById("lionu-chart-dots");
+  const infoEl = document.getElementById("lionu-chart-info");
+  const badgeEl = document.getElementById("lionu-chart-badge");
+
+  if (lineEl) lineEl.setAttribute("d", lineD);
+  if (areaEl) areaEl.setAttribute("d", areaD);
+
+  if (dotsEl) {
+    dotsEl.innerHTML = pts.filter(p => p.val > 0).map(p =>
+      `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#f5d061" stroke="#111" stroke-width="1.5" style="cursor:pointer" onclick="document.getElementById('lionu-chart-info').textContent='Dia ${p.info.dia} de ${p.info.mes} • R$ ${p.val.toFixed(2).replace('.',',')}'"/>`
+    ).join("");
+  }
+
+  const ult = [...pts].reverse().find(p => p.val > 0);
+  if (ult && infoEl) {
+    infoEl.textContent = `Última venda: Dia ${ult.info.dia} de ${ult.info.mes} • R$ ${ult.val.toFixed(2).replace('.',',')}`;
+    if (badgeEl) badgeEl.textContent = `${ult.info.mes} • Ativo`;
+  }
+};
+setTimeout(() => {
+  if (typeof sb !== "undefined") {
+    sb.from("vendas").select("*").then(r => { if (r.data) window.atualizarGraficoLionu(r.data); });
+  }
+}, 1200);
+</script>
 </body>
 </html>
