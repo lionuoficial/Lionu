@@ -261,17 +261,29 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
       <span class="text-[11px] text-gold bg-gold/10 px-2.5 py-0.5 rounded-full mt-1">Conta Verificada</span>
     </div>
     <div class="flex-1 overflow-y-auto px-3.5 py-3.5 space-y-1" role="tablist">
-      <button class="pb" data-t="inicio">Visao Geral</button>
-      <button class="pb" data-t="produtos">Produtos</button>
-      <button class="pb" data-t="vendas">Vendas</button>
-      <button class="pb" data-t="saques">Financeiro & Saques</button>
-      <div class="my-2.5 border-t border-white/10"></div>
-      <button type="button" class="pb-ext" data-ext="links" onclick="lionuOpenExt('links')">Checkout & Links</button>
-      <button type="button" class="pb-ext" data-ext="membros" onclick="lionuOpenExt('membros')">Area de Membros</button>
-      <button type="button" class="pb-ext" data-ext="cupons" onclick="lionuOpenExt('cupons')">Cupons & Afiliados</button>
-      <button type="button" class="pb-ext" data-ext="config" onclick="lionuOpenExt('config')">Configuracoes</button>
-    </div>
-  </aside>
+  <p class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-mute/70">Principal</p>
+  <button class="pb" data-t="inicio">Visao Geral</button>
+  <button class="pb" data-t="produtos">Produtos</button>
+  <button class="pb" data-t="vendas">Vendas</button>
+  <button class="pb-ext" data-ext="recuperar" onclick="lionuOpenExt('recuperar')">Recuperar Pix</button>
+  <button class="pb-ext" data-ext="assinaturas" onclick="lionuOpenExt('assinaturas')">Assinaturas</button>
+
+  <div class="my-2.5 border-t border-white/10"></div>
+  <p class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-mute/70">Crescimento</p>
+  <button class="pb-ext" data-ext="links" onclick="lionuOpenExt('links')">Checkout &amp; Links</button>
+  <button class="pb-ext" data-ext="membros" onclick="lionuOpenExt('membros')">Area de Membros</button>
+  <button class="pb-ext" data-ext="cupons" onclick="lionuOpenExt('cupons')">Cupons &amp; Afiliados</button>
+  <button class="pb-ext" data-ext="marketplace" onclick="lionuOpenExt('marketplace')">Marketplace</button>
+
+  <div class="my-2.5 border-t border-white/10"></div>
+  <p class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-mute/70">Gestao</p>
+  <button class="pb" data-t="saques">Financeiro &amp; Saques</button>
+  <button class="pb-ext" data-ext="relatorios" onclick="lionuOpenExt('relatorios')">Relatorios</button>
+  <button class="pb-ext" data-ext="integracoes" onclick="lionuOpenExt('integracoes')">Integracoes</button>
+  <button class="pb-ext" data-ext="indique" onclick="lionuOpenExt('indique')">Indique e Ganhe</button>
+  <button class="pb-ext" data-ext="config" onclick="lionuOpenExt('config')">Configuracoes</button>
+</div>
+</aside>
   <div class="max-w-5xl mx-auto px-5 py-6" style="padding-bottom:max(2.5rem,env(safe-area-inset-bottom,0px))">
     <div class="flex items-center justify-between gap-3">
       <div><h1 id="ph" class="text-2xl sm:text-3xl font-extrabold">Ola!</h1><p class="text-xs text-mute mt-0.5">Dashboard Geral &bull; Plataforma Lionu</p></div>
