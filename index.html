@@ -101,6 +101,10 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
 #painel section { animation: lionuFadeUp 0.4s ease-out; }
 </style>
   <link rel="apple-touch-icon" href="favicon.png">
+<style>
+.overflow-x-auto { padding-top: 4px !important; }
+.overflow-x-auto button:hover, .overflow-x-auto button:active { transform: none !important; }
+</style>
 </head>
 <body>
 <a href="#topo" class="sr-only focus:not-sr-only fixed top-3 left-3 z-[70] bg-gold text-ink font-bold rounded-xl px-4 py-2">Pular para o conteúdo</a>
@@ -127,7 +131,7 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
 <span class="inline-flex items-center gap-2 bd rounded-full px-4 py-1.5 text-xs text-gold bg-white/5"><i data-lucide="sparkles" class="w-4 h-4"></i>A plataforma definitiva para escalar seu negócio digital</span>
 <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05]">Venda seus produtos digitais com estrutura de <span class="text-gold">elite</span> e saque <span class="text-gold">instantâneo</span>.</h1>
 <p class="mt-6 text-lg text-mute max-w-xl">Crie sua área de membros estilo cinema, recupere vendas automaticamente e receba suas comissões em tempo recorde. Tudo em um só lugar.</p>
-<div class="mt-8 flex flex-wrap gap-3"><button id="comecar" data-auth="signup" class="bg-gold hover:bg-gold2 text-ink font-bold rounded-xl px-7 py-4 transition hover:-translate-y-0.5">Criar conta gratuita</button><a href="#demo" class="bd rounded-xl px-7 py-4 hover:bg-white/5 flex items-center gap-2"><i data-lucide="play" class="w-4 h-4"></i>Ver demonstração</a></div>
+<div class="mt-8 flex flex-wrap gap-3"><button id="comecar" data-auth="signup" class="bg-gold hover:bg-gold2 text-ink font-bold rounded-xl px-7 py-4 transition hover:scale-[0.98]">Criar conta gratuita</button><a href="#demo" class="bd rounded-xl px-7 py-4 hover:bg-white/5 flex items-center gap-2"><i data-lucide="play" class="w-4 h-4"></i>Ver demonstração</a></div>
 <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-mute"><li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i>Sem mensalidade</li><li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i>Pix na hora</li><li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i>Cadastro em 2 minutos</li></ul>
 </div>
 <div id="demo" class="bd rounded-3xl bg-card p-5 shadow-2xl shadow-black/50">
@@ -207,7 +211,7 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
 <section class="px-5 py-20"><div class="max-w-4xl mx-auto bd rounded-3xl bg-card glow text-center p-10 sm:p-16">
 <div class="lion w-32 h-32 mx-auto mb-4" role="img" aria-label="Leão Lionu"></div><h2 class="text-3xl sm:text-4xl font-extrabold">Pronto para dominar o seu mercado?</h2>
 <p class="mt-4 text-mute">Crie sua conta gratuita e publique seu primeiro produto.</p>
-<button data-auth="signup" class="inline-block mt-8 bg-gold hover:bg-gold2 text-ink font-bold rounded-xl px-8 py-4 transition hover:-translate-y-0.5">Criar conta gratuita</button></div></section>
+<button data-auth="signup" class="inline-block mt-8 bg-gold hover:bg-gold2 text-ink font-bold rounded-xl px-8 py-4 transition hover:scale-[0.98]">Criar conta gratuita</button></div></section>
 </main>
 
 <footer class="bd border-x-0 border-b-0 px-5 py-10"><div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-6 md:items-center justify-between text-sm text-mute">
@@ -381,14 +385,100 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
   </div>
   <div class="hidden"><span id="m-fat" class="hidden"></span><span id="m-ven" class="hidden"></span><span id="m-tk" class="hidden"></span><span id="m-pr" class="hidden"></span><span id="l-bar-tip" class="hidden"></span><span id="l-cal-toggle-btn" class="hidden"></span><span id="l-cal-arrow" class="hidden"></span><span id="l-cal-dropdown" class="hidden"></span><span id="l-cal-month-title" class="hidden"></span><span id="l-cal-days-count" class="hidden"></span><span id="l-cal-grid-12" class="hidden"></span><span id="l-dual-bars" class="hidden"></span><span id="lgold" class="hidden"></span><span id="ltraf" class="hidden"></span><span id="l-traf-area" class="hidden"></span><span id="l-traf-line" class="hidden"></span><span id="l-gold-area" class="hidden"></span><span id="l-gold-line" class="hidden"></span><span id="l-cal-status" class="hidden"></span><span id="l-mini-cal" class="hidden"></span><span id="l-meta-ring" class="hidden"></span><span id="l-meta-pct" class="hidden"></span><span id="li" class="hidden"></span></div>
 </section>
-<section id="t-produtos" class="mt-6"><form id="pf" class="l-card l-card l-card bd rounded-3xl bg-card p-6 border-t-2 border-t-gold/40 border-t-2 border-t-gold/40 border-t-2 border-t-gold/40 grid sm:grid-cols-2 gap-4" novalidate>
-<div><label for="pnm" class="text-sm text-mute">Nome do produto</label><input id="pnm" class="w-full bg-ink bd rounded-xl px-4 py-3 mt-1 text-base"></div>
-<div><label for="ppr" class="text-sm text-mute">Preço (R$)</label><input id="ppr" inputmode="decimal" class="w-full bg-ink bd rounded-xl px-4 py-3 mt-1 text-base" placeholder="97,00"></div>
-<div><label for="ptp" class="text-sm text-mute">Tipo</label><select id="ptp" class="w-full bg-ink bd rounded-xl px-4 py-3 mt-1 text-base"><option>Curso</option><option>E-book</option><option>Mentoria</option><option>Outro</option></select></div>
-<div><label for="pds" class="text-sm text-mute">Descrição</label><input id="pds" class="w-full bg-ink bd rounded-xl px-4 py-3 mt-1 text-base"></div>
-<p id="pm" class="sm:col-span-2 text-sm min-h-[1.25rem]" role="status"></p><button class="sm:col-span-2 bg-gold hover:bg-gold2 text-ink font-bold rounded-xl py-3.5">Cadastrar produto</button></form>
-<div id="lp" class="mt-4 space-y-2"></div></section>
-<section id="t-vendas" class="mt-6"><div id="lv" class="space-y-2"></div></section>
+<section id="t-produtos" class="mt-6 hidden">
+  <div class="flex items-center justify-between gap-2 mb-4">
+    <div>
+      <h2 class="text-xl font-bold text-white">Meus Produtos</h2>
+      <p class="text-xs text-mute mt-0.5">Gerencie seu catálogo, preços e área de membros</p>
+    </div>
+    <button onclick="abrirModalNovoProduto()" class="px-3.5 py-2 rounded-full bg-gold text-black font-bold text-xs whitespace-nowrap">+ Novo Produto</button>
+  </div>
+
+  <div class="grid grid-cols-3 gap-2.5 mb-4">
+    <div class="l-card bd rounded-2xl p-3 border-t border-gold/40">
+      <span class="text-[11px] text-mute block">Total</span>
+      <strong id="stat-prod-total" class="text-sm font-bold text-white">3 produtos</strong>
+    </div>
+    <div class="l-card bd rounded-2xl p-3">
+      <span class="text-[11px] text-mute block">Ativos</span>
+      <strong id="stat-prod-ativos" class="text-sm font-bold text-emerald-400">3 ativos</strong>
+    </div>
+    <div class="l-card bd rounded-2xl p-3">
+      <span class="text-[11px] text-mute block">Mais Vendido</span>
+      <strong class="text-sm font-bold text-gold truncate block">Método 10x</strong>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <input id="busca-produtos" oninput="renderProdutosLionu()" type="text" placeholder="Pesquisar produtos..." class="w-full bg-[#141311] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-gold outline-none">
+  </div>
+
+  <div class="flex gap-2 overflow-x-auto pb-2 mb-3 text-xs">
+    <button onclick="setFiltroProd('todos', this)" class="filtro-p px-3 py-1.5 rounded-full bg-gold text-black font-semibold whitespace-nowrap">Todos</button>
+    <button onclick="setFiltroProd('Curso', this)" class="filtro-p px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap">Cursos</button>
+    <button onclick="setFiltroProd('E-book', this)" class="filtro-p px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap">E-books</button>
+    <button onclick="setFiltroProd('Mentoria', this)" class="filtro-p px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap">Mentorias</button>
+  </div>
+
+  <div id="lp" class="space-y-3"></div>
+</section>
+
+<div id="modal-novo-produto" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+  <div class="bg-[#141311] border border-gold/40 rounded-3xl p-5 w-full max-w-md">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="font-bold text-white text-base">Cadastrar Produto</h3>
+      <button onclick="fecharModalNovoProduto()" class="text-mute text-xl">&times;</button>
+    </div>
+    <form id="pf" class="space-y-3" novalidate>
+      <div><label for="pnm" class="text-xs text-mute">Nome do produto</label><input id="pnm" class="w-full bg-ink bd rounded-xl px-3.5 py-2.5 mt-1 text-sm text-white" placeholder="Ex: Método Escala 10x"></div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div><label for="ppr" class="text-xs text-mute">Preço (R$)</label><input id="ppr" inputmode="decimal" class="w-full bg-ink bd rounded-xl px-3.5 py-2.5 mt-1 text-sm text-white" placeholder="97,00"></div>
+        <div><label for="ptp" class="text-xs text-mute">Tipo</label><select id="ptp" class="w-full bg-ink bd rounded-xl px-3.5 py-2.5 mt-1 text-sm text-white"><option>Curso</option><option>E-book</option><option>Mentoria</option><option>Outro</option></select></div>
+      </div>
+      <div><label for="pds" class="text-xs text-mute">Descrição</label><input id="pds" class="w-full bg-ink bd rounded-xl px-3.5 py-2.5 mt-1 text-sm text-white" placeholder="Resumo da entrega do produto"></div>
+      <button type="submit" class="w-full py-3 rounded-xl bg-gold text-black font-bold text-sm mt-2">Salvar Produto</button>
+    </form>
+  </div>
+</div>
+<section id="t-vendas" class="mt-6 hidden">
+  <div class="mb-4">
+    <h2 class="text-xl font-bold text-white">Gestão de Vendas</h2>
+    <p class="text-xs text-mute mt-0.5">Acompanhe pedidos, pagamentos via Pix, cartão e detalhes dos clientes</p>
+  </div>
+  <div class="grid grid-cols-3 gap-2.5 mb-4">
+    <div class="l-card bd rounded-2xl p-3 border-t border-gold/40">
+      <span class="text-[11px] text-mute block">Hoje</span>
+      <strong class="text-sm font-bold text-white">R$ 1.485,00</strong>
+    </div>
+    <div class="l-card bd rounded-2xl p-3">
+      <span class="text-[11px] text-mute block">Aprovadas</span>
+      <strong class="text-sm font-bold text-emerald-400">18 pedidos</strong>
+    </div>
+    <div class="l-card bd rounded-2xl p-3">
+      <span class="text-[11px] text-mute block">Pix Pendente</span>
+      <strong class="text-sm font-bold text-amber-400">4 aguardando</strong>
+    </div>
+  </div>
+  <div class="mb-3">
+    <input id="busca-vendas" oninput="filtrarVendasLionu()" type="text" placeholder="Buscar cliente, e-mail, produto ou #pedido..." class="w-full bg-[#141311] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-gold outline-none">
+  </div>
+  <div class="flex gap-2 overflow-x-auto pt-2 pt-2 pb-2 mb-3 text-xs">
+    <button onclick="setFiltroVenda('todos', this)" class="filtro-v px-3 py-1.5 rounded-full bg-gold text-black font-semibold whitespace-nowrap">Todos (6)</button>
+    <button onclick="setFiltroVenda('aprovado', this)" class="filtro-v px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap">Aprovadas</button>
+    <button onclick="setFiltroVenda('pendente', this)" class="filtro-v px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap">Pix Pendente</button>
+    <button onclick="setFiltroVenda('estornado', this)" class="filtro-v px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap">Estornadas</button>
+  </div>
+  <div id="lv" class="space-y-2.5"></div>
+</section>
+<div id="modal-venda" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+  <div class="bg-[#141311] border border-gold/40 rounded-3xl p-5 w-full max-w-md">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="font-bold text-white text-base">Detalhes do Pedido</h3>
+      <button onclick="fecharModalVenda()" class="text-mute text-lg">&times;</button>
+    </div>
+    <div id="detalhe-venda-body" class="space-y-2 text-xs text-gray-300"></div>
+  </div>
+</div>
 <section id="t-saques" class="mt-6">
   <div class="mb-4">
     <h2 class="text-xl font-bold text-white">Financeiro &amp; Saques</h2>
@@ -451,7 +541,7 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
   <!-- Atalhos Rápidos -->
   <div class="mt-6">
     <h3 class="text-sm font-semibold text-white mb-3">Atalhos Rápidos</h3>
-    <div class="flex gap-2.5 overflow-x-auto pb-1">
+    <div class="flex gap-2.5 overflow-x-auto pt-2 pb-1">
       <button type="button" onclick="document.querySelector('[data-tab=\'t-ext-links\'], [onclick*=\'t-ext-links\']')?.click()" class="bg-card bd rounded-full px-4 py-2 text-xs text-white font-medium flex items-center gap-1.5 shrink-0 hover:border-gold/50">
         <span>🔗</span> Links
       </button>
@@ -475,7 +565,8 @@ function toggleSaldoSaques() {
   document.getElementById('saques-eye-closed').classList.toggle('hidden', !_saquesOculto);
 }
 </script>
-</div><<section id="t-ext-links" class="hidden mt-6">
+</div>
+<section id="t-ext-links" class="hidden mt-6">
   <div class="mb-4">
     <h2 class="text-xl font-bold text-white">Links e Checkout</h2>
     <p class="text-xs text-mute mt-0.5">Gerencie seus links de pagamento e ofertas</p>
@@ -487,7 +578,7 @@ function toggleSaldoSaques() {
       <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400">Ativo</span>
     </div>
     <div class="flex gap-2">
-      <input id="lionu-share-url" readonly class="flex-1 bg-ink bd rounded-xl px-3 py-2 text-xs text-mute" value="https://github.io">
+      <input id="lionu-share-url" readonly class="flex-1 bg-ink bd rounded-xl px-3 py-2 text-xs text-mute" value="https://lionuoficial.github.io">
       <button type="button" onclick="lionuCopyLink()" class="bg-white/10 text-white font-semibold px-4 py-2 rounded-xl text-xs">Copiar</button>
     </div>
     <p id="lionu-copy-msg" class="text-xs text-gold mt-1.5"></p>
@@ -606,7 +697,7 @@ function toggleSaldoSaques() {
 <form id="af" class="space-y-4" novalidate>
 <div class="sg hidden"><label for="an" class="text-sm text-mute">Nome</label><input id="an" autocomplete="name" class="w-full bg-ink bd rounded-xl px-4 py-3 mt-1 text-base text-cream placeholder:text-mute focus:outline-none focus:border-gold" placeholder="Seu nome"></div>
 <div><label for="ae" class="text-sm text-mute">E-mail</label><input id="ae" type="email" autocomplete="email" class="w-full bg-ink bd rounded-xl px-4 py-3 mt-1 text-base text-cream placeholder:text-mute focus:outline-none focus:border-gold" placeholder="voce@email.com"></div>
-<div><label for="ap" class="text-sm text-mute">Senha (mínimo 8 caracteres)</label><div class="relative mt-1"><input id="ap" type="password" autocomplete="current-password" class="w-full bg-ink bd rounded-xl pl-4 pr-20 py-3 text-base text-cream placeholder:text-mute focus:outline-none focus:border-gold"><button type="button" id="sp" class="absolute right-1 top-1/2 -translate-y-1/2 text-xs text-mute hover:text-cream px-3 py-2">Mostrar</button></div></div>
+<div><label for="ap" class="text-sm text-mute">Senha (mínimo 8 caracteres)</label><div class="relative mt-1"><input id="ap" type="password" autocomplete="current-password" class="w-full bg-ink bd rounded-xl pl-4 pr-20 py-3 text-base text-cream placeholder:text-mute focus:outline-none focus:border-gold"><button type="button" id="sp" class="absolute right-1 top-1/2 scale-[0.98]/2 text-xs text-mute hover:text-cream px-3 py-2">Mostrar</button></div></div>
 <fieldset class="sg hidden grid grid-cols-2 gap-2"><legend class="text-sm text-mute mb-1">Tipo de conta</legend>
 <label class="bd rounded-xl p-3 cursor-pointer text-center text-sm focus-within:border-gold has-[:checked]:border-gold has-[:checked]:bg-gold/10"><input type="radio" name="tp" value="cliente" checked class="sr-only">Quero comprar</label>
 <label class="bd rounded-xl p-3 cursor-pointer text-center text-sm focus-within:border-gold has-[:checked]:border-gold has-[:checked]:bg-gold/10"><input type="radio" name="tp" value="vendedor" class="sr-only">Quero vender</label></fieldset>
@@ -987,6 +1078,157 @@ function salvarNovoLinkLionu() {
   document.getElementById("lionu-links-cards").insertAdjacentHTML("afterbegin", html);
   fecharModalNovoLink();
 }
+</script>
+<script>
+const vendasLionuData = [
+  {id:"#LNU-8492", cliente:"Lucas Andrade", email:"lucas.andrade@gmail.com", produto:"Método Escala Digital", valor:"R$ 297,00", metodo:"Pix", status:"aprovado", data:"Hoje, 20:14"},
+  {id:"#LNU-8491", cliente:"Mariana Costa", email:"mari.costa@hotmail.com", produto:"Mentoria Elite 10x", valor:"R$ 997,00", metodo:"Cartão 12x", status:"aprovado", data:"Hoje, 19:42"},
+  {id:"#LNU-8490", cliente:"Rafael Mendes", email:"rafa.mendes@gmail.com", produto:"E-book Copy Magnética", valor:"R$ 47,00", metodo:"Pix", status:"pendente", data:"Hoje, 19:10"},
+  {id:"#LNU-8489", cliente:"Camila Ferreira", email:"camila.f@outlook.com", produto:"Método Escala Digital", valor:"R$ 297,00", metodo:"Pix", status:"pendente", data:"Hoje, 18:35"},
+  {id:"#LNU-8488", cliente:"Bruno Oliveira", email:"bruno.oli@gmail.com", produto:"Comunidade Lionu VIP", valor:"R$ 191,00", metodo:"Cartão 1x", status:"aprovado", data:"Hoje, 16:20"},
+  {id:"#LNU-8487", cliente:"Fernanda Lima", email:"fe.lima@gmail.com", produto:"E-book Copy Magnética", valor:"R$ 47,00", metodo:"Cartão 1x", status:"estornado", data:"Ontem, 22:05"}
+];
+let statusVendaAtual = "todos";
+function setFiltroVenda(st, btn) {
+  statusVendaAtual = st;
+  document.querySelectorAll(".filtro-v").forEach(b => {
+    b.className = "filtro-v px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap";
+  });
+  btn.className = "filtro-v px-3 py-1.5 rounded-full bg-gold text-black font-semibold whitespace-nowrap";
+  filtrarVendasLionu();
+}
+function filtrarVendasLionu() {
+  const q = (document.getElementById("busca-vendas")?.value || "").toLowerCase();
+  const box = document.getElementById("lv");
+  if (!box) return;
+  const lista = vendasLionuData.filter(v => {
+    const okSt = statusVendaAtual === "todos" || v.status === statusVendaAtual;
+    const okQ = v.cliente.toLowerCase().includes(q) || v.produto.toLowerCase().includes(q) || v.id.toLowerCase().includes(q) || v.email.toLowerCase().includes(q);
+    return okSt && okQ;
+  });
+  const badges = {
+    aprovado: '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400">Aprovada</span>',
+    pendente: '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-400">Pix Pendente</span>',
+    estornado: '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/15 text-rose-400">Estornada</span>'
+  };
+  box.innerHTML = lista.length ? lista.map(v => `
+    <div onclick="abrirModalVenda('${v.id}')" class="l-card bd rounded-2xl p-3.5 cursor-pointer hover:border-gold/40 transition">
+      <div class="flex justify-between items-start mb-1.5">
+        <div>
+          <span class="text-[11px] text-gold font-mono">${v.id}</span>
+          <h4 class="text-sm font-semibold text-white">${v.cliente}</h4>
+        </div>
+        ${badges[v.status]}
+      </div>
+      <p class="text-xs text-mute mb-2">${v.produto}</p>
+      <div class="flex justify-between items-center pt-2 border-t border-white/5 text-xs">
+        <span class="text-mute">${v.metodo} • ${v.data}</span>
+        <strong class="text-white font-bold">${v.valor}</strong>
+      </div>
+    </div>
+  `).join("") : '<p class="text-center text-xs text-mute py-6">Nenhuma venda encontrada.</p>';
+}
+function abrirModalVenda(id) {
+  const v = vendasLionuData.find(x => x.id === id);
+  if (!v) return;
+  document.getElementById("detalhe-venda-body").innerHTML = `
+    <div class="p-3 rounded-xl bg-black/40 border border-white/5 space-y-1.5">
+      <p><span class="text-mute">Pedido:</span> <strong class="text-gold">${v.id}</strong></p>
+      <p><span class="text-mute">Cliente:</span> <strong class="text-white">${v.cliente}</strong></p>
+      <p><span class="text-mute">E-mail:</span> ${v.email}</p>
+      <p><span class="text-mute">Produto:</span> ${v.produto}</p>
+      <p><span class="text-mute">Pagamento:</span> ${v.metodo} (${v.data})</p>
+      <p><span class="text-mute">Valor líquido:</span> <strong class="text-emerald-400">${v.valor}</strong></p>
+    </div>
+    <button onclick="fecharModalVenda()" class="w-full mt-3 py-2.5 rounded-xl bg-gold text-black font-bold text-xs">Fechar detalhes</button>
+  `;
+  document.getElementById("modal-venda").classList.replace("hidden", "flex");
+}
+function fecharModalVenda() {
+  document.getElementById("modal-venda").classList.replace("flex", "hidden");
+}
+document.addEventListener("DOMContentLoaded", filtrarVendasLionu);
+</script>
+<script>
+let produtosLionuData = [
+  {id:1, nome:"Método Escala 10x", tipo:"Curso", preco:"297,00", vendas:142, aprov:"97%", status:"Ativo", desc:"Treinamento completo de tráfego e conversão."},
+  {id:2, nome:"Copy Magnética", tipo:"E-book", preco:"47,00", vendas:318, aprov:"96%", status:"Ativo", desc:"Guia prático de scripts de alta conversão."},
+  {id:3, nome:"Elite Lionu", tipo:"Mentoria", preco:"997,00", vendas:29, aprov:"98%", status:"Ativo", desc:"Acompanhamento individual em grupo VIP."}
+];
+let filtroProdAtual = "todos";
+
+function abrirModalNovoProduto() {
+  document.getElementById("modal-novo-produto").classList.replace("hidden", "flex");
+}
+function fecharModalNovoProduto() {
+  document.getElementById("modal-novo-produto").classList.replace("flex", "hidden");
+}
+function setFiltroProd(tp, btn) {
+  filtroProdAtual = tp;
+  document.querySelectorAll(".filtro-p").forEach(b => {
+    b.className = "filtro-p px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap";
+  });
+  btn.className = "filtro-p px-3 py-1.5 rounded-full bg-gold text-black font-semibold whitespace-nowrap";
+  renderProdutosLionu();
+}
+function renderProdutosLionu() {
+  const q = (document.getElementById("busca-produtos")?.value || "").toLowerCase();
+  const box = document.getElementById("lp");
+  if (!box) return;
+  const lista = produtosLionuData.filter(p => {
+    const okTp = filtroProdAtual === "todos" || p.tipo === filtroProdAtual;
+    const okQ = p.nome.toLowerCase().includes(q) || p.tipo.toLowerCase().includes(q);
+    return okTp && okQ;
+  });
+  const tot = document.getElementById("stat-prod-total");
+  const atv = document.getElementById("stat-prod-ativos");
+  if (tot) tot.textContent = produtosLionuData.length + " produtos";
+  if (atv) atv.textContent = produtosLionuData.filter(x => x.status === "Ativo").length + " ativos";
+
+  box.innerHTML = lista.length ? lista.map(p => `
+    <div class="l-card bd rounded-2xl p-4 border border-gold/25">
+      <div class="flex items-start gap-3">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold/30 to-black border border-gold/40 flex items-center justify-center shrink-0 text-gold">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-2">
+            <h4 class="text-sm font-bold text-white truncate">${p.tipo}: ${p.nome}</h4>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">${p.status}</span>
+          </div>
+          <p class="text-base font-extrabold text-white mt-0.5">R$ ${p.preco}</p>
+          <div class="flex gap-2 mt-1.5 text-[11px]">
+            <span class="px-2 py-0.5 rounded-md bg-black/50 text-mute border border-white/5">Vendas: <strong class="text-white">${p.vendas}</strong></span>
+            <span class="px-2 py-0.5 rounded-md bg-black/50 text-mute border border-white/5">Aprovadas: <strong class="text-emerald-400">${p.aprov}</strong></span>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-white/5">
+        <button onclick="alert('Abrindo Área de Membros de: ${p.nome}')" class="py-2 rounded-xl bg-[#141311] border border-white/10 text-xs text-white font-semibold hover:border-gold/40">Conteúdo</button>
+        <button onclick="abrirModalNovoProduto()" class="py-2 rounded-xl bg-[#141311] border border-white/10 text-xs text-gold font-semibold hover:border-gold/40">Editar</button>
+      </div>
+    </div>
+  `).join("") : '<p class="text-center text-xs text-mute py-6">Nenhum produto encontrado.</p>';
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderProdutosLionu();
+  const pf = document.getElementById("pf");
+  if (pf) {
+    pf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = document.getElementById("pnm").value.trim();
+      if (!nome) return;
+      const preco = document.getElementById("ppr").value.trim() || "97,00";
+      const tipo = document.getElementById("ptp").value;
+      const desc = document.getElementById("pds").value.trim();
+      produtosLionuData.unshift({id:Date.now(), nome, tipo, preco, vendas:0, aprov:"100%", status:"Ativo", desc});
+      pf.reset();
+      fecharModalNovoProduto();
+      renderProdutosLionu();
+    }, true);
+  }
+});
 </script>
 </body>
 </html>
