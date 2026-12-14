@@ -55,6 +55,12 @@ button.bg-gold:hover,a.bg-gold:hover{box-shadow:0 10px 30px rgba(242,180,56,.28)
   }
   .l-wave-gold { transform-origin: bottom; animation: lionuWaveFloat 5.5s ease-in-out infinite; }
   .l-wave-traf { transform-origin: bottom; animation: lionuWaveFloatAlt 7s ease-in-out infinite; }
+body{overflow-x:hidden}
+@keyframes lionuFloat3D{0%,100%{transform:perspective(900px) translate3d(-14px,0px,0) rotateY(-6deg) rotateZ(-0.6deg)}50%{transform:perspective(900px) translate3d(14px,-5px,0) rotateY(6deg) rotateZ(0.6deg)}}
+.l-float3d{animation:lionuFloat3D 4.2s ease-in-out infinite!important;transform-style:preserve-3d;will-change:transform}
+#prod-grid>div:only-child:not([data-id]){border:1px dashed rgba(212,175,55,.35)!important;background:linear-gradient(180deg,rgba(212,175,55,.04),rgba(12,12,12,.8))!important;padding:2.5rem 1.25rem!important;border-radius:1.5rem!important}
+#mkt-grid>div:only-child:not([data-id]){border:1.5px dashed rgba(212,175,55,.35)!important;background:linear-gradient(180deg,rgba(212,175,55,.05),rgba(11,11,11,.9))!important;padding:2.5rem 1.25rem!important;border-radius:1.5rem!important;color:#e5e5e5!important}
+section.hidden{display:none!important}
 </style>
 <style>
 /* Lionu Premium UI Enhancements */
@@ -105,6 +111,61 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
 .overflow-x-auto { padding-top: 4px !important; }
 .overflow-x-auto button:hover, .overflow-x-auto button:active { transform: none !important; }
 </style>
+
+
+<style id="placas-3d">
+body{background:#0e0e0e!important}
+.pl-stage{perspective:950px;position:relative}
+.pl-card{position:relative;background:transparent;transform-style:preserve-3d;will-change:transform;transition:transform .05s linear}
+.pl-img{width:100%;height:auto;display:block}
+.pl-glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--px,50%) var(--py,30%),rgba(255,244,200,.34),transparent 55%);mix-blend-mode:screen}
+.cr-shard{position:absolute;pointer-events:none;background:linear-gradient(135deg,#1f1f1f 0%,#070707 60%,#292315 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 35px rgba(0,0,0,.95);will-change:transform}
+.cr-1{width:54px;height:68px;top:-14px;left:-10px;clip-path:polygon(50% 0%,100% 38%,82% 100%,12% 85%,0% 32%)}
+.cr-2{width:46px;height:58px;bottom:18px;right:-12px;clip-path:polygon(25% 0%,100% 18%,88% 100%,0% 78%)}
+.cr-3{width:38px;height:48px;top:38%;left:-14px;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)}
+.l3-all{transform-style:preserve-3d;will-change:transform}
+</style>
+<script id="placas-3d-js">
+document.addEventListener("DOMContentLoaded",()=>{
+  const cards=document.querySelectorAll(".pl-card");
+  let bB=null,bG=null,ax=0,ay=0;
+  const moveInv=(dx,dy)=>{
+    cards.forEach(c=>{
+      c.style.transform=`translate3d(${(-dx).toFixed(1)}px,${(-dy).toFixed(1)}px,0) rotateX(${(dy*0.45).toFixed(1)}deg) rotateY(${(-dx*0.45).toFixed(1)}deg)`;
+      c.style.setProperty("--px",`${(50-dx*1.4).toFixed(0)}%`);
+      c.style.setProperty("--py",`${(45-dy*1.4).toFixed(0)}%`);
+    });
+  };
+  const onOri=e=>{
+    if(e.gamma===null&&e.beta===null)return;
+    if(bG===null){bG=e.gamma||0;bB=e.beta||45;}
+    const dx=Math.max(-28,Math.min(28,((e.gamma||0)-bG)*2.1));
+    const dy=Math.max(-28,Math.min(28,((e.beta||45)-bB)*2.1));
+    moveInv(dx,dy);
+  };
+  window.addEventListener("deviceorientation",onOri,true);
+  window.addEventListener("deviceorientationabsolute",onOri,true);
+  window.addEventListener("devicemotion",e=>{
+    const g=e.accelerationIncludingGravity;if(!g||g.x===null)return;
+    ax=ax*0.45+(-g.x*4.8)*0.55;ay=ay*0.45+((g.y-5.5)*4.8)*0.55;
+    moveInv(Math.max(-28,Math.min(28,ax)),Math.max(-28,Math.min(28,ay)));
+  },true);
+  
+});
+</script>
+<style id="lionu-sway-deep">
+html,body{overflow-x:hidden!important}
+@keyframes lionuSwayDeep{
+  0%,100%{transform:perspective(850px) translate3d(-28px,0px,0) rotateY(-11deg) rotateZ(-1deg)!important}
+  50%{transform:perspective(850px) translate3d(28px,-6px,0) rotateY(11deg) rotateZ(1deg)!important}
+}
+html body .l-float3d{animation:lionuSwayDeep 3.8s ease-in-out infinite!important;transform-style:preserve-3d!important;will-change:transform!important}
+</style>
+<style id="lionu-hd-theme">
+#painel{background-color:#090909;background-image:radial-gradient(ellipse 90% 420px at 50% 0%,rgba(212,175,55,.11),transparent 70%),radial-gradient(circle at 85% 35%,rgba(212,175,55,.04),transparent 45%),linear-gradient(rgba(212,175,55,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.03) 1px,transparent 1px);background-size:100% 100%,100% 100%,36px 36px,36px 36px;background-attachment:fixed}
+#painel section[id^="t-"]{margin-top:.25rem!important;padding-top:0!important} #painel>div,#painel main{padding-top:0!important;margin-top:0!important}
+#painel main,#painel>div{padding-top:.5rem!important}
+</style>
 </head>
 <body>
 <a href="#topo" class="sr-only focus:not-sr-only fixed top-3 left-3 z-[70] bg-gold text-ink font-bold rounded-xl px-4 py-2">Pular para o conteúdo</a>
@@ -134,14 +195,7 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
 <div class="mt-8 flex flex-wrap gap-3"><button id="comecar" data-auth="signup" class="bg-gold hover:bg-gold2 text-ink font-bold rounded-xl px-7 py-4 transition hover:scale-[0.98]">Criar conta gratuita</button><a href="#demo" class="bd rounded-xl px-7 py-4 hover:bg-white/5 flex items-center gap-2"><i data-lucide="play" class="w-4 h-4"></i>Ver demonstração</a></div>
 <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-mute"><li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i>Sem mensalidade</li><li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i>Pix na hora</li><li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i>Cadastro em 2 minutos</li></ul>
 </div>
-<div id="demo" class="bd rounded-3xl bg-card p-5 shadow-2xl shadow-black/50">
-<div class="flex items-center justify-between mb-4"><div><p class="text-xs text-mute">Faturamento</p><p id="rev" class="text-3xl font-extrabold">R$ 12.480</p></div>
-<div class="flex gap-1 bd rounded-xl p-1 text-xs" role="tablist"><button class="pt px-3 py-2 rounded-lg bg-gold text-ink font-bold" data-p="0">7 dias</button><button class="pt px-3 py-2 rounded-lg text-mute" data-p="1">30 dias</button><button class="pt px-3 py-2 rounded-lg text-mute" data-p="2">12 meses</button></div></div>
-<div id="bars" class="h-40 flex items-end gap-2" aria-hidden="true"></div>
-<div class="grid grid-cols-3 gap-3 mt-4 text-center"><div class="bd rounded-xl p-3"><p class="text-xs text-mute">Conversão</p><p id="cv" class="font-bold">4,8%</p></div><div class="bd rounded-xl p-3"><p class="text-xs text-mute">Vendas</p><p id="vd" class="font-bold">128</p></div><div class="bd rounded-xl p-3"><p class="text-xs text-mute">Recuperadas</p><p id="rc" class="font-bold">19</p></div></div>
-<div id="toast" class="mt-4 flex items-center gap-3 bg-ink rounded-xl p-3 bd text-sm"><i data-lucide="circle-check" class="text-gold w-5 h-5"></i><span id="tt">Venda aprovada · Produto exemplo · R$ 97,00</span></div>
-<p class="text-[11px] text-mute mt-3">Painel ilustrativo, com dados de exemplo.</p>
-</div></div>
+</div>
 </section>
 
 <section class="px-5 py-10"><div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
@@ -150,13 +204,7 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
 <div class="bd rounded-2xl bg-card p-5 rv"><p class="text-2xl font-extrabold text-gold">Auto</p><p class="text-sm text-mute mt-1">Entrega do acesso</p></div>
 <div class="bd rounded-2xl bg-card p-5 rv"><p class="text-2xl font-extrabold text-gold">App</p><p class="text-sm text-mute mt-1">Vendas no celular</p></div></div></section>
 
-<section class="px-5 py-20"><div class="max-w-6xl mx-auto"><p class="text-gold text-sm font-bold text-center">PARA QUEM É</p><h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-center">Feita para quem vive de conhecimento.</h2>
-<div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="bd rounded-3xl bg-card p-6 rv"><i data-lucide="graduation-cap" class="text-gold"></i><h3 class="mt-3 font-bold text-lg">Criadores de cursos</h3><p class="mt-2 text-sm text-mute">Aulas em vídeo, módulos e certificado em uma área de membros só sua.</p></div>
-<div class="bd rounded-3xl bg-card p-6 rv"><i data-lucide="book-open" class="text-gold"></i><h3 class="mt-3 font-bold text-lg">Autores de e-books</h3><p class="mt-2 text-sm text-mute">Venda PDFs e guias com download liberado na hora do pagamento.</p></div>
-<div class="bd rounded-3xl bg-card p-6 rv"><i data-lucide="users" class="text-gold"></i><h3 class="mt-3 font-bold text-lg">Mentores e consultores</h3><p class="mt-2 text-sm text-mute">Cobre por mentorias e entregue o convite automaticamente.</p></div>
-<div class="bd rounded-3xl bg-card p-6 rv"><i data-lucide="message-circle" class="text-gold"></i><h3 class="mt-3 font-bold text-lg">Donos de comunidades</h3><p class="mt-2 text-sm text-mute">Venda o acesso ao seu grupo e organize seus membros.</p></div>
-</div></div></section>
+
 <section class="px-5 py-20 bg-coal"><div class="max-w-6xl mx-auto"><h2 class="text-3xl sm:text-4xl font-extrabold text-center">Comece a vender em 3 passos.</h2>
 <div class="mt-10 grid md:grid-cols-3 gap-4">
 <div class="bd rounded-3xl bg-card p-7 rv"><span class="inline-flex w-10 h-10 rounded-full bg-gold text-ink font-extrabold items-center justify-center">1</span><h3 class="mt-4 text-xl font-bold">Crie sua conta</h3><p class="mt-2 text-mute">Cadastro gratuito, sem mensalidade.</p></div>
@@ -185,27 +233,62 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
 <h2 class="text-3xl sm:text-4xl font-extrabold">Zero mensalidade. Você só paga quando vender.</h2>
 <p class="mt-4 text-mute">Simule quanto você recebe por venda.</p>
 <div class="bd rounded-3xl bg-card p-7 mt-10 text-left grid sm:grid-cols-2 gap-8">
-<div><label for="pr" class="text-sm text-mute">Preço do produto: <b id="prv" class="text-cream">R$ 97</b></label><input id="pr" type="range" min="10" max="1000" step="1" value="97" class="w-full accent-[#F2B438] mt-3">
-<label for="qt" class="text-sm text-mute block mt-6">Vendas por mês: <b id="qtv" class="text-cream">50</b></label><input id="qt" type="range" min="1" max="1000" value="50" class="w-full accent-[#F2B438] mt-3"></div>
+<div><label for="pr" class="text-sm text-mute">Preço do produto: <b id="prv" class="text-cream">R$ 97</b></label><input id="pr" type="range" min="0" max="1000" step="1" value="221" class="w-full accent-[#d4af37] cursor-pointer">
+<label for="qt" class="text-sm text-mute block mt-6">Vendas por mês: <b id="qtv" class="text-cream">50</b></label><input id="qt" type="range" min="0" max="1000" step="1" value="189" class="w-full accent-[#d4af37] cursor-pointer"></div>
 <div class="space-y-3"><div class="flex justify-between"><span class="text-mute">Faturamento bruto</span><b id="gr">—</b></div><div class="flex justify-between"><span class="text-mute">Taxas Lionu</span><b id="fe">—</b></div><div class="flex justify-between text-xl border-t border-white/10 pt-3"><span>Você recebe</span><b id="nt" class="text-gold">—</b></div></div>
-<p class="sm:col-span-2 text-xs text-mute">Simulação com taxa de exemplo (5% + R$ 1,00 por venda). Defina as taxas reais antes de divulgar.</p></div>
+<p class="sm:col-span-2 text-xs text-mute">Tarifa padrão Lionu: 5,99% + R$ 1,00 por venda aprovada · Zero mensalidade e saque Pix grátis.</p></div>
 </div></section>
 
-<section class="px-5 py-20"><div class="max-w-6xl mx-auto">
-<h2 class="text-3xl sm:text-4xl font-extrabold">Placas de reconhecimento e depoimentos.</h2>
-<div class="mt-10 grid md:grid-cols-3 gap-4">
-<div class="bd rounded-3xl bg-card p-7 rv"><i data-lucide="award" class="text-gold"></i><h3 class="mt-3 font-bold text-xl">Lionu Gold</h3><p class="text-mute mt-2">Para quem bater a meta de faturamento [definir meta].</p></div>
-<div class="bd rounded-3xl bg-card p-7 rv"><i data-lucide="crown" class="text-gold"></i><h3 class="mt-3 font-bold text-xl">Lionu Black</h3><p class="text-mute mt-2">A placa máxima, para a meta [definir meta].</p></div>
-<div class="bd rounded-3xl bg-card p-7 rv"><i data-lucide="quote" class="text-gold"></i><p class="mt-3 text-mute">“[Depoimento de um criador real, com nome e autorização.]”</p></div>
-</div></div></section>
 
+
+<section class="px-5 py-20 bg-[#0e0e0e]"><div class="max-w-5xl mx-auto">
+  <div class="text-center max-w-xl mx-auto mb-12">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold mb-2">Reconhecimento Oficial</p>
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Placas de Premiação Lionu</h2>
+    <p class="text-sm text-mute mt-3">Para quem bater a meta de faturamento:</p>
+  </div>
+  <div class="pl-stage grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="text-center">
+      <div class="pl-card max-w-[260px] mx-auto">
+        <img src="placa-prata.png" alt="Placa Lionu Prata 1K" class="pl-img select-none pointer-events-none">
+        <div class="pl-glare"></div>
+      </div>
+      <h3 class="mt-4 font-bold text-lg text-white">Lionu Prata · 1K</h3>
+      <p class="text-xs text-mute mt-0.5">Meta de R$ 1.000 em vendas</p>
+    </div>
+    <div class="text-center">
+      <div class="pl-card max-w-[260px] mx-auto">
+        <img src="placa-bronze.png" alt="Placa Lionu Bronze 10K" class="pl-img select-none pointer-events-none">
+        <div class="pl-glare"></div>
+      </div>
+      <h3 class="mt-4 font-bold text-lg text-white" style="background:linear-gradient(180deg,#f5cba7 0%,#cd7f32 55%,#8c4a16 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(205,127,50,0.35))">Lionu Bronze · 10K</h3>
+      <p class="text-xs text-mute mt-0.5">Meta de R$ 10.000 em vendas</p>
+    </div>
+    <div class="text-center">
+      <div class="pl-card max-w-[260px] mx-auto">
+        <img src="placa-ouro.png" alt="Placa Lionu Ouro 100K" class="pl-img select-none pointer-events-none">
+        <div class="pl-glare"></div>
+      </div>
+      <h3 class="mt-4 font-bold text-lg text-gold">Lionu Ouro · 100K</h3>
+      <p class="text-xs text-mute mt-0.5">Meta de R$ 100.000 em vendas</p>
+    </div>
+      <div class="text-center">
+        <div class="pl-card max-w-[260px] mx-auto">
+          <img src="placa-1m.jpg?v=1" alt="Placa Lionu 1M" class="pl-img select-none pointer-events-none">
+          <div class="pl-glare"></div>
+        </div>
+        <h3 class="mt-4 font-bold text-lg text-amber-200">Lionu Imperial · 1M</h3>
+        <p class="text-xs text-mute mt-0.5">Meta de R$ 1.000.000 em vendas</p>
+      </div>
+  </div>
+</div></section>
 <section id="ajuda" class="px-5 py-20 bg-coal"><div class="max-w-3xl mx-auto">
 <h2 class="text-3xl sm:text-4xl font-extrabold text-center">Perguntas frequentes</h2>
 <div class="mt-10 space-y-3" id="fq">
-<div class="bd rounded-2xl bg-card"><button class="w-full flex justify-between items-center text-left p-5 font-bold" aria-expanded="false">Quais são as taxas?<i data-lucide="plus" class="shrink-0 text-gold"></i></button><div class="faq"><div class="overflow-hidden"><p class="px-5 pb-5 text-mute">Não há mensalidade. Você paga uma taxa por venda aprovada: [definir taxas].</p></div></div></div>
-<div class="bd rounded-2xl bg-card"><button class="w-full flex justify-between items-center text-left p-5 font-bold" aria-expanded="false">Em quanto tempo recebo?<i data-lucide="plus" class="shrink-0 text-gold"></i></button><div class="faq"><div class="overflow-hidden"><p class="px-5 pb-5 text-mute">O saque é feito via Pix. Prazos: [definir prazos].</p></div></div></div>
-<div class="bd rounded-2xl bg-card"><button class="w-full flex justify-between items-center text-left p-5 font-bold" aria-expanded="false">Posso migrar meus cursos de outra plataforma?<i data-lucide="plus" class="shrink-0 text-gold"></i></button><div class="faq"><div class="overflow-hidden"><p class="px-5 pb-5 text-mute">Sim, [descrever o processo de migração].</p></div></div></div>
-<div class="bd rounded-2xl bg-card"><button class="w-full flex justify-between items-center text-left p-5 font-bold" aria-expanded="false">Como funciona o suporte?<i data-lucide="plus" class="shrink-0 text-gold"></i></button><div class="faq"><div class="overflow-hidden"><p class="px-5 pb-5 text-mute">[Definir canais e horários de atendimento.]</p></div></div></div>
+<div class="bd rounded-2xl bg-card"><button class="w-full flex justify-between items-center text-left p-5 font-bold" aria-expanded="false">Quais são as taxas?<i data-lucide="plus" class="shrink-0 text-gold"></i></button><div class="faq"><div class="overflow-hidden"><p class="px-5 pb-5 text-mute">Não há mensalidade. Você paga apenas 5,99% + R$ 1,00 por venda aprovada, com saque Pix gratuito.</p></div></div></div>
+<div class="bd rounded-2xl bg-card"><button class="w-full flex justify-between items-center text-left p-5 font-bold" aria-expanded="false">Em quanto tempo recebo?<i data-lucide="plus" class="shrink-0 text-gold"></i></button><div class="faq"><div class="overflow-hidden"><p class="px-5 pb-5 text-mute">Vendas via Pix são liberadas imediatamente (D+0) e os saques para sua chave Pix titular são processados em até 1 hora após a solicitação.</p></div></div></div>
+<div class="bd rounded-2xl bg-card"><button class="w-full flex justify-between items-center text-left p-5 font-bold" aria-expanded="false">Posso migrar meus cursos de outra plataforma?<i data-lucide="plus" class="shrink-0 text-gold"></i></button><div class="faq"><div class="overflow-hidden"><p class="px-5 pb-5 text-mute">Sim. Basta cadastrar seus módulos e materiais na Área de Membros Lionu e substituir o link de pagamento nas suas páginas.</p></div></div></div>
+<div class="bd rounded-2xl bg-card"><button class="w-full flex justify-between items-center text-left p-5 font-bold" aria-expanded="false">Como funciona o suporte?<i data-lucide="plus" class="shrink-0 text-gold"></i></button><div class="faq"><div class="overflow-hidden"><p class="px-5 pb-5 text-mute">Atendimento dedicado diretamente pelo painel da plataforma e pelos canais oficiais de suporte ao produtor.</p></div></div></div>
 </div></div></section>
 
 <section class="px-5 py-20"><div class="max-w-4xl mx-auto bd rounded-3xl bg-card glow text-center p-10 sm:p-16">
@@ -291,7 +374,7 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
       <div><h1 id="ph" class="text-2xl sm:text-3xl font-extrabold">Ola!</h1><p class="text-xs text-mute mt-0.5">Dashboard Geral &bull; Plataforma Lionu</p></div>
       <button type="button" onclick="lionuGoTab('produtos')" class="bg-gold text-ink font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl">+ Novo Produto</button>
     </div>
-    <p id="perr" class="hidden mt-4 bd rounded-xl bg-card p-4 text-sm text-gold">As tabelas ainda nao existem no Supabase. Rode o SQL de criacao para ver seus dados.</p>
+    <p id="perr" style="display:none!important" class="hidden mt-4 bd rounded-xl bg-card p-4 text-sm text-gold"></p>
 
     <section id="t-inicio" class="mt-4 space-y-4">
   <!-- Card Principal Faturamento Luxuoso -->
@@ -385,42 +468,44 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
   </div>
   <div class="hidden"><span id="m-fat" class="hidden"></span><span id="m-ven" class="hidden"></span><span id="m-tk" class="hidden"></span><span id="m-pr" class="hidden"></span><span id="l-bar-tip" class="hidden"></span><span id="l-cal-toggle-btn" class="hidden"></span><span id="l-cal-arrow" class="hidden"></span><span id="l-cal-dropdown" class="hidden"></span><span id="l-cal-month-title" class="hidden"></span><span id="l-cal-days-count" class="hidden"></span><span id="l-cal-grid-12" class="hidden"></span><span id="l-dual-bars" class="hidden"></span><span id="lgold" class="hidden"></span><span id="ltraf" class="hidden"></span><span id="l-traf-area" class="hidden"></span><span id="l-traf-line" class="hidden"></span><span id="l-gold-area" class="hidden"></span><span id="l-gold-line" class="hidden"></span><span id="l-cal-status" class="hidden"></span><span id="l-mini-cal" class="hidden"></span><span id="l-meta-ring" class="hidden"></span><span id="l-meta-pct" class="hidden"></span><span id="li" class="hidden"></span></div>
 </section>
-<section id="t-produtos" class="mt-6 hidden">
-  <div class="flex items-center justify-between gap-2 mb-4">
+<section id="t-produtos" class="mt-3 hidden space-y-4">
+  <div class="flex items-center justify-between gap-3 px-1">
     <div>
-      <h2 class="text-xl font-bold text-white">Meus Produtos</h2>
-      <p class="text-xs text-mute mt-0.5">Gerencie seu catálogo, preços e área de membros</p>
+      <h2 class="text-2xl font-black text-white tracking-tight">Meus Produtos</h2>
+      <p class="text-xs text-mute">Catálogo, ofertas, order bumps e entrega digital.</p>
     </div>
-    <button onclick="abrirModalNovoProduto()" class="px-3.5 py-2 rounded-full bg-gold text-black font-bold text-xs whitespace-nowrap">+ Novo Produto</button>
+    <button type="button" onclick="lionuOpenModalProd?.()" class="bg-gold hover:bg-gold2 text-ink font-black text-xs px-4 py-3 rounded-xl shrink-0 inline-flex items-center gap-1.5 shadow-lg shadow-gold/20">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Novo Produto</span>
+    </button>
   </div>
-
-  <div class="grid grid-cols-3 gap-2.5 mb-4">
-    <div class="l-card bd rounded-2xl p-3 border-t border-gold/40">
-      <span class="text-[11px] text-mute block">Total</span>
-      <strong id="stat-prod-total" class="text-sm font-bold text-white">3 produtos</strong>
+  <div class="relative">
+    <svg class="w-4 h-4 text-mute absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="prod-busca" type="text" oninput="document.querySelectorAll('#prod-grid>[data-id]').forEach(el=>el.style.display=el.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none')" placeholder="Buscar produto no catálogo..." class="w-full bg-card border border-white/10 focus:border-gold/50 rounded-2xl pl-11 pr-4 py-3 text-xs text-white outline-none">
+  </div>
+  <div class="flex items-center gap-2 overflow-x-auto pb-1">
+    <button type="button" class="px-4 py-1.5 rounded-full text-xs font-bold bg-gold text-ink whitespace-nowrap">Todos</button>
+    <button type="button" class="px-4 py-1.5 rounded-full text-xs bg-card bd text-mute whitespace-nowrap">Cursos</button>
+    <button type="button" class="px-4 py-1.5 rounded-full text-xs bg-card bd text-mute whitespace-nowrap">E-books</button>
+    <button type="button" class="px-4 py-1.5 rounded-full text-xs bg-card bd text-mute whitespace-nowrap">Mentorias</button>
+  </div>
+  <div id="prod-grid" class="grid grid-cols-2 gap-3.5"></div>
+  <div class="pt-2 space-y-2.5">
+    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold px-1 block">MODELOS RÁPIDOS DE CRIAÇÃO</span>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      <button type="button" onclick="lionuOpenModalProd?.()" class="text-left p-4 rounded-2xl bg-card/80 border border-white/10 hover:border-gold/40 flex items-center gap-3.5 transition">
+        <div class="w-10 h-10 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9z"/></svg></div>
+        <div><p class="text-xs font-extrabold text-white">Curso em Vídeo</p><p class="text-[11px] text-mute">Área de membros + módulos</p></div>
+      </button>
+      <button type="button" onclick="lionuOpenModalProd?.()" class="text-left p-4 rounded-2xl bg-card/80 border border-white/10 hover:border-gold/40 flex items-center gap-3.5 transition">
+        <div class="w-10 h-10 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <div><p class="text-xs font-extrabold text-white">E-book / Kit PDF</p><p class="text-[11px] text-mute">Entrega imediata por e-mail</p></div>
+      </button>
+      <button type="button" onclick="lionuOpenModalProd?.()" class="text-left p-4 rounded-2xl bg-card/80 border border-white/10 hover:border-gold/40 flex items-center gap-3.5 transition">
+        <div class="w-10 h-10 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div><p class="text-xs font-extrabold text-white">Mentoria / Grupo</p><p class="text-[11px] text-mute">Acesso VIP + link privado</p></div>
+      </button>
     </div>
-    <div class="l-card bd rounded-2xl p-3">
-      <span class="text-[11px] text-mute block">Ativos</span>
-      <strong id="stat-prod-ativos" class="text-sm font-bold text-emerald-400">3 ativos</strong>
-    </div>
-    <div class="l-card bd rounded-2xl p-3">
-      <span class="text-[11px] text-mute block">Mais Vendido</span>
-      <strong class="text-sm font-bold text-gold truncate block">Método 10x</strong>
-    </div>
   </div>
-
-  <div class="mb-3">
-    <input id="busca-produtos" oninput="renderProdutosLionu()" type="text" placeholder="Pesquisar produtos..." class="w-full bg-[#141311] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-gold outline-none">
-  </div>
-
-  <div class="flex gap-2 overflow-x-auto pb-2 mb-3 text-xs">
-    <button onclick="setFiltroProd('todos', this)" class="filtro-p px-3 py-1.5 rounded-full bg-gold text-black font-semibold whitespace-nowrap">Todos</button>
-    <button onclick="setFiltroProd('Curso', this)" class="filtro-p px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap">Cursos</button>
-    <button onclick="setFiltroProd('E-book', this)" class="filtro-p px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap">E-books</button>
-    <button onclick="setFiltroProd('Mentoria', this)" class="filtro-p px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap">Mentorias</button>
-  </div>
-
-  <div id="lp" class="space-y-3"></div>
 </section>
 
 <div id="modal-novo-produto" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
@@ -440,35 +525,39 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
     </form>
   </div>
 </div>
-<section id="t-vendas" class="mt-6 hidden">
-  <div class="mb-4">
-    <h2 class="text-xl font-bold text-white">Gestão de Vendas</h2>
-    <p class="text-xs text-mute mt-0.5">Acompanhe pedidos, pagamentos via Pix, cartão e detalhes dos clientes</p>
-  </div>
-  <div class="grid grid-cols-3 gap-2.5 mb-4">
-    <div class="l-card bd rounded-2xl p-3 border-t border-gold/40">
-      <span class="text-[11px] text-mute block">Hoje</span>
-      <strong class="text-sm font-bold text-white">R$ 1.485,00</strong>
+<section id="t-vendas" class="mt-4 hidden space-y-4">
+  <div class="l-card rounded-3xl bg-gradient-to-br from-[#17140e] via-[#11100d] to-[#0b0b0b] border border-gold/30 p-5 shadow-xl">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <span class="text-[10px] font-bold tracking-[0.2em] text-gold uppercase">FLUXO DE PEDIDOS</span>
+        <h2 class="text-2xl font-black text-white mt-1">Gestão de Vendas</h2>
+        <p class="text-xs text-mute mt-1">Acompanhe aprovações via Pix, cartão e status dos pedidos em tempo real.</p>
+      </div>
+      <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 shrink-0">● Tempo Real</span>
     </div>
-    <div class="l-card bd rounded-2xl p-3">
-      <span class="text-[11px] text-mute block">Aprovadas</span>
-      <strong class="text-sm font-bold text-emerald-400">18 pedidos</strong>
-    </div>
-    <div class="l-card bd rounded-2xl p-3">
-      <span class="text-[11px] text-mute block">Pix Pendente</span>
-      <strong class="text-sm font-bold text-amber-400">4 aguardando</strong>
+    <div class="grid grid-cols-3 divide-x divide-gold/15 bg-black/45 border border-gold/20 rounded-2xl p-3.5 mt-4 text-center">
+      <div class="px-1"><p id="vnd-total" class="text-base sm:text-xl font-black text-white">R$ 0,00</p><span class="text-[10px] text-gold uppercase tracking-wider">Faturamento</span></div>
+      <div class="px-1"><span class="text-[10px] text-mute uppercase tracking-wider">Aprovadas</span><p id="vnd-aprovadas" class="text-base sm:text-xl font-black text-white mt-0.5">0</p></div>
+      <div class="px-1"><span class="text-[10px] text-mute uppercase tracking-wider">Pix Pendente</span><p id="vnd-pendentes" class="text-base sm:text-xl font-black text-gold mt-0.5">0</p></div>
     </div>
   </div>
-  <div class="mb-3">
-    <input id="busca-vendas" oninput="filtrarVendasLionu()" type="text" placeholder="Buscar cliente, e-mail, produto ou #pedido..." class="w-full bg-[#141311] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-gold outline-none">
+  <div class="flex gap-2 overflow-x-auto pb-1">
+    <button type="button" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-gold text-ink whitespace-nowrap">Hoje</button>
+    <button type="button" class="px-3.5 py-1.5 rounded-full text-xs bg-card bd text-mute whitespace-nowrap">7 dias</button>
+    <button type="button" class="px-3.5 py-1.5 rounded-full text-xs bg-card bd text-mute whitespace-nowrap">30 dias</button>
+    <button type="button" class="px-3.5 py-1.5 rounded-full text-xs bg-card bd text-mute whitespace-nowrap">Este Mês</button>
   </div>
-  <div class="flex gap-2 overflow-x-auto pt-2 pt-2 pb-2 mb-3 text-xs">
-    <button onclick="setFiltroVenda('todos', this)" class="filtro-v px-3 py-1.5 rounded-full bg-gold text-black font-semibold whitespace-nowrap">Todos (6)</button>
-    <button onclick="setFiltroVenda('aprovado', this)" class="filtro-v px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap">Aprovadas</button>
-    <button onclick="setFiltroVenda('pendente', this)" class="filtro-v px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap">Pix Pendente</button>
-    <button onclick="setFiltroVenda('estornado', this)" class="filtro-v px-3 py-1.5 rounded-full bg-[#141311] text-mute border border-white/10 whitespace-nowrap">Estornadas</button>
+  <input id="vnd-busca" type="text" placeholder="Buscar cliente, e-mail ou #pedido..." class="w-full bg-card bd rounded-xl px-4 py-3 text-xs text-white focus:border-gold/50 outline-none">
+  <div class="l-card rounded-3xl bg-card/90 border border-white/10 overflow-hidden">
+    <div class="grid grid-cols-4 px-4 py-3 border-b border-gold/20 bg-black/30 text-[10px] font-bold text-gold uppercase tracking-wider">
+      <span>Cliente</span><span>Produto</span><span>Valor</span><span class="text-right">Status</span>
+    </div>
+    <div id="vnd-lista" class="py-12 px-5 text-center space-y-2">
+      <div class="w-11 h-11 mx-auto rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div>
+      <p class="text-sm font-bold text-white">Nenhuma venda registrada ainda</p>
+      <p class="text-xs text-mute max-w-xs mx-auto">Assim que um cliente gerar Pix ou pagar no cartão, o pedido aparece aqui.</p>
+    </div>
   </div>
-  <div id="lv" class="space-y-2.5"></div>
 </section>
 <div id="modal-venda" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
   <div class="bg-[#141311] border border-gold/40 rounded-3xl p-5 w-full max-w-md">
@@ -479,78 +568,54 @@ h1, h2, #ph, .text-4xl, .text-5xl, .text-6xl {
     <div id="detalhe-venda-body" class="space-y-2 text-xs text-gray-300"></div>
   </div>
 </div>
-<section id="t-saques" class="mt-6">
-  <div class="mb-4">
-    <h2 class="text-xl font-bold text-white">Financeiro &amp; Saques</h2>
-    <p class="text-xs text-mute mt-0.5">Gerencie sua carteira, chave Pix e transferências</p>
-  </div>
-
-  <!-- Card Principal: Carteira Lionu -->
-  <div class="l-card bd rounded-3xl p-5 border-t-2 border-t-gold/40" style="background: linear-gradient(155deg, rgba(212,175,55,0.14) 0%, #141311 50%, #0e0e0e 100%);">
-    <div class="flex items-center justify-between mb-3">
-      <span class="text-xs font-semibold text-gold tracking-wide">Sua Carteira Lionu</span>
-      <button type="button" onclick="toggleSaldoSaques()" class="text-mute hover:text-gold p-1" title="Ocultar/Mostrar saldo">
-        <svg id="saques-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-          <circle cx="12" cy="12" r="3"></circle>
-        </svg>
-        <svg id="saques-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-          <line x1="1" y1="1" x2="23" y2="23"></line>
-        </svg>
-      </button>
-    </div>
-
-    <div class="mb-4">
-      <p class="text-xs text-mute">Saldo disponível</p>
-      <p id="saques-saldo-disp" class="text-3xl font-extrabold text-white mt-1 saques-sensivel" data-val="R$ 0,00">R$ 0,00</p>
-    </div>
-
-    <!-- A liberar & Total sacado -->
-    <div class="grid grid-cols-2 gap-3 py-3.5 border-y border-white/10 mb-4">
+<section id="t-saques" class="mt-4 hidden space-y-5 max-w-3xl mx-auto">
+  <div class="l-card rounded-3xl bg-gradient-to-br from-[#17140e] via-[#11100d] to-[#0b0b0b] border border-gold/30 p-5 shadow-xl space-y-5">
+    <div class="flex items-start justify-between gap-3">
       <div>
-        <p class="text-xs text-mute">A liberar (D+2):</p>
-        <p class="text-base font-bold text-white mt-0.5 saques-sensivel" data-val="R$ 0,00">R$ 0,00</p>
+        <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold">CONTA LIONU BLACK</span>
+        <div class="flex items-center gap-2.5 mt-1">
+          <p id="saq-disponivel" class="text-3xl sm:text-4xl font-black tracking-tight text-white">R$ 0,00</p>
+          <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 text-[10px] font-extrabold">Disponível</span>
+        </div>
       </div>
-      <div>
-        <p class="text-xs text-mute">Total sacado:</p>
-        <p class="text-base font-bold text-white mt-0.5 saques-sensivel" data-val="R$ 0,00">R$ 0,00</p>
-      </div>
+      <div class="text-right"><span class="text-[10px] text-mute uppercase tracking-wider block">Saque Pix</span><strong class="text-xs text-gold">Taxa Zero</strong></div>
     </div>
-
-    <!-- Barra Chave Pix -->
-    <div class="bg-ink/70 bd rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 mb-4">
-      <div class="text-xs truncate">
-        <span class="text-mute">Chave Pix:</span>
-        <span id="saques-pix-display" class="text-white font-semibold ml-1">Não cadastrada</span>
-      </div>
-      <span id="saques-pix-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-gold/15 text-gold shrink-0">Pendente</span>
-    </div>
-
-    <!-- Botões de Ação -->
-    <div class="grid grid-cols-2 gap-3">
-      <button type="button" onclick="alert('Em breve: Solicitar Saque via Pix')" class="bg-gold text-ink font-bold py-3 rounded-2xl text-sm active:scale-95 transition">
-        Sacar via Pix
+    <div class="grid grid-cols-3 gap-2.5">
+      <button type="button" onclick="lionuAbrirSaque?.()" class="p-3.5 rounded-2xl bg-gradient-to-br from-[#e5c158] to-[#aa821c] text-ink flex flex-col items-center justify-center gap-1.5 font-black text-xs shadow-lg shadow-gold/15">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Sacar Pix</span>
       </button>
-      <button type="button" onclick="alert('Em breve: Extrato de Movimentações')" class="bg-white/5 bd text-gold font-semibold py-3 rounded-2xl text-sm hover:bg-gold/10 transition">
-        Extrato
+      <button type="button" onclick="document.getElementById('saq-box-chave').classList.toggle('hidden')" class="p-3.5 rounded-2xl bg-black/50 border border-white/10 hover:border-gold/40 flex flex-col items-center justify-center gap-1.5 font-bold text-xs text-white">
+        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span>Chave Pix</span>
+      </button>
+      <button type="button" class="p-3.5 rounded-2xl bg-black/50 border border-white/10 hover:border-gold/40 flex flex-col items-center justify-center gap-1.5 font-bold text-xs text-white">
+        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Extrato PDF</span>
       </button>
     </div>
   </div>
-
-  <!-- Atalhos Rápidos -->
-  <div class="mt-6">
-    <h3 class="text-sm font-semibold text-white mb-3">Atalhos Rápidos</h3>
-    <div class="flex gap-2.5 overflow-x-auto pt-2 pb-1">
-      <button type="button" onclick="document.querySelector('[data-tab=\'t-ext-links\'], [onclick*=\'t-ext-links\']')?.click()" class="bg-card bd rounded-full px-4 py-2 text-xs text-white font-medium flex items-center gap-1.5 shrink-0 hover:border-gold/50">
-        <span>🔗</span> Links
-      </button>
-      <button type="button" onclick="document.querySelector('[data-tab=\'t-ext-recuperar\'], [onclick*=\'t-ext-recuperar\']')?.click()" class="bg-card bd rounded-full px-4 py-2 text-xs text-white font-medium flex items-center gap-1.5 shrink-0 hover:border-gold/50">
-        <span>💬</span> Recuperar Pix
-      </button>
-      <button type="button" onclick="document.querySelector('[data-tab=\'t-vendas\'], [onclick*=\'t-vendas\']')?.click()" class="bg-card bd rounded-full px-4 py-2 text-xs text-white font-medium flex items-center gap-1.5 shrink-0 hover:border-gold/50">
-        <span>📊</span> Vendas
-      </button>
+  <div id="saq-box-chave" class="hidden rounded-2xl bg-card border border-gold/40 p-4 space-y-2.5">
+    <div class="flex justify-between text-xs"><span class="font-extrabold text-gold">Configurar Chave Pix</span><span class="text-mute">Mesma titularidade</span></div>
+    <div class="flex flex-col sm:flex-row gap-2">
+      <select id="saq-tipo-pix" class="bg-ink border border-white/10 rounded-xl px-3 py-2.5 text-xs text-gold font-bold"><option>CPF / CNPJ</option><option>E-mail</option><option>Celular</option><option>Aleatória</option></select>
+      <input id="saq-chave-pix" type="text" placeholder="Informe sua chave Pix..." class="flex-1 bg-ink border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white">
+      <button type="button" class="px-4 py-2.5 rounded-xl bg-gold text-ink font-black text-xs">Salvar</button>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 gap-3">
+    <div class="l-card rounded-2xl bg-card/90 border border-white/10 p-4"><span class="text-[10px] uppercase tracking-wider text-mute">A Liberar (Garantia)</span><p id="saq-pendente" class="text-lg font-extrabold text-gold mt-1">R$ 0,00</p></div>
+    <div class="l-card rounded-2xl bg-card/90 border border-white/10 p-4"><span class="text-[10px] uppercase tracking-wider text-mute">Total Já Sacado</span><p id="saq-total-sacado" class="text-lg font-extrabold text-white mt-1">R$ 0,00</p></div>
+  </div>
+  <div class="space-y-3">
+    <div class="flex items-center justify-between px-1">
+      <h3 class="text-sm font-extrabold text-white">Histórico Financeiro</h3>
+      <div class="flex gap-1.5 text-[11px]">
+        <button type="button" class="px-3 py-1 rounded-full bg-gold text-ink font-extrabold">Tudo</button>
+        <button type="button" class="px-3 py-1 rounded-full bg-card bd text-mute">Entradas</button>
+        <button type="button" class="px-3 py-1 rounded-full bg-card bd text-mute">Saques</button>
+      </div>
+    </div>
+    <div id="saq-historico" class="rounded-3xl border-2 border-dashed border-gold/25 bg-black/40 p-8 text-center space-y-1.5">
+      <p class="text-sm font-bold text-white">Nenhuma movimentação registrada</p>
+      <p class="text-xs text-mute">Suas vendas aprovadas e solicitações de saque aparecerão aqui.</p>
     </div>
   </div>
 </section>
@@ -566,44 +631,441 @@ function toggleSaldoSaques() {
 }
 </script>
 </div>
-<section id="t-ext-links" class="hidden mt-6">
-  <div class="mb-4">
-    <h2 class="text-xl font-bold text-white">Links e Checkout</h2>
-    <p class="text-xs text-mute mt-0.5">Gerencie seus links de pagamento e ofertas</p>
-  </div>
-  <button type="button" onclick="abrirModalNovoLink()" class="w-full bg-gold text-ink font-bold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2 mb-5">+ Criar Novo Link de Pagamento</button>
-  <div class="l-card bd rounded-2xl p-4 mb-4">
-    <div class="flex items-center justify-between mb-2">
-      <span class="text-xs font-semibold text-gold">Link Geral da Vitrine Lionu</span>
-      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400">Ativo</span>
-    </div>
-    <div class="flex gap-2">
-      <input id="lionu-share-url" readonly class="flex-1 bg-ink bd rounded-xl px-3 py-2 text-xs text-mute" value="https://lionuoficial.github.io">
-      <button type="button" onclick="lionuCopyLink()" class="bg-white/10 text-white font-semibold px-4 py-2 rounded-xl text-xs">Copiar</button>
-    </div>
-    <p id="lionu-copy-msg" class="text-xs text-gold mt-1.5"></p>
-  </div>
-  <div id="lionu-links-cards" class="space-y-4"></div>
-  <div id="modal-novo-link" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
-    <div class="l-card bd rounded-3xl p-5 w-full max-w-md">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-bold text-white">Novo Link de Pagamento</h3>
-        <button type="button" onclick="fecharModalNovoLink()" class="text-mute text-lg">&times;</button>
+<section id="t-ext-links" class="hidden mt-6 space-y-6">
+  <div class="l-card rounded-3xl bg-[#12100c] border border-gold/40 p-6 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold">Conversão & Pagamentos</span>
+        <h2 class="text-2xl font-extrabold mt-0.5">Checkout & Links Diretos</h2>
+        <p class="text-xs text-mute mt-1">Configure a aparência do seu checkout e gere links expressos para Pix e Cartão.</p>
       </div>
-      <input id="nl-nome" type="text" placeholder="Nome do Produto" class="w-full bg-ink bd rounded-xl px-3.5 py-2.5 text-sm text-white mb-3">
-      <input id="nl-preco" type="text" placeholder="Preço (Ex: 197,00)" class="w-full bg-ink bd rounded-xl px-3.5 py-2.5 text-sm text-white mb-3">
-      <div class="flex gap-2 text-xs mb-4">
-        <label class="bg-ink bd px-3 py-2 rounded-xl text-white"><input type="checkbox" id="nl-pix" checked> Pix</label>
-        <label class="bg-ink bd px-3 py-2 rounded-xl text-white"><input type="checkbox" id="nl-card" checked> Cartão</label>
-        <label class="bg-ink bd px-3 py-2 rounded-xl text-white"><input type="checkbox" id="nl-boleto"> Boleto</label>
+      <span class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-400 font-bold">● Checkout Online</span>
+    </div>
+
+    <div class="rounded-2xl bg-ink border border-white/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div class="min-w-0">
+        <span class="text-[10px] uppercase text-gold font-bold block">Domínio Oficial da Vitrine</span>
+        <p id="lnk-vitrine" class="text-xs font-mono text-white/90 truncate mt-0.5">https://github.io</p>
       </div>
-      <button type="button" onclick="salvarNovoLinkLionu()" class="w-full bg-gold text-ink font-bold py-3 rounded-xl text-sm">Gerar Link</button>
+      <button type="button" onclick="navigator.clipboard?.writeText('https://github.io)" class="px-4 py-2 rounded-xl bg-gold text-ink font-extrabold text-xs shrink-0 flex items-center justify-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copiar URL
+      </button>
+    </div>
+  </div>
+
+  <div class="rounded-3xl bg-gradient-to-r from-[#15120c] via-[#100f0d] to-[#0a0a0a] border border-gold/30 p-4 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-11 h-11 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <div class="min-w-0"><p class="text-xs font-extrabold text-white truncate">Checkout Transparente · 1-Clique</p><p class="text-[11px] text-mute truncate">Pix com aprovação em 3s, Order Bump e Garantia blindada.</p></div>
+    </div>
+    <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 text-gold text-[10px] font-black shrink-0">94% Conv.</span>
+  </div>
+  <div class="l-card rounded-3xl bg-card p-6 space-y-4">
+    <h3 class="text-sm font-extrabold">Aparência & Gatilhos do Checkout</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+      <label class="flex items-center justify-between p-3.5 rounded-2xl bg-ink border border-gold/35 cursor-pointer"><span class="font-semibold">Tema Black & Gold</span><input type="checkbox" checked class="accent-[#d4af37]"></label>
+      <label class="flex items-center justify-between p-3.5 rounded-2xl bg-ink border border-white/10 cursor-pointer"><span class="font-semibold">Timer de Escassez</span><input type="checkbox" class="accent-[#d4af37]"></label>
+      <label class="flex items-center justify-between p-3.5 rounded-2xl bg-ink border border-white/10 cursor-pointer"><span class="font-semibold">Avaliações Verificadas</span><input type="checkbox" checked class="accent-[#d4af37]"></label>
+    </div>
+  </div>
+
+  <div class="l-card rounded-3xl bg-card overflow-hidden">
+    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+      <div><h3 class="text-sm font-extrabold">Links de Checkout por Produto</h3><p class="text-[11px] text-mute">Gerados automaticamente ao cadastrar um infoproduto</p></div>
+      <span id="lnk-count" class="text-xs font-bold text-gold">0 links</span>
+    </div>
+    <div id="lnk-lista" class="p-8 text-center space-y-3">
+      <p class="text-sm font-bold text-white/85">Nenhum link de checkout gerado ainda</p>
+      <p class="text-xs text-mute max-w-sm mx-auto">Crie seu primeiro produto para gerar automaticamente o link exclusivo de pagamento Pix e Cartão.</p>
+      <button type="button" onclick="lionuOpenModalProd?.()" class="px-5 py-2.5 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-extrabold">+ Criar Primeiro Produto</button>
     </div>
   </div>
 </section>
-<section id="t-ext-membros" class="hidden mt-6"><div class="l-card l-card bd rounded-3xl bg-card p-6 border-t-2 border-t-gold/40 border-t-2 border-t-gold/45"><h2 class="text-lg font-bold">Area de Membros Lionu</h2><p class="text-xs text-mute mt-1">Gerencie modulos, aulas e acesso dos alunos.</p><div class="grid grid-cols-3 gap-3 mt-4"><div class="bd rounded-2xl bg-ink p-4"><p class="text-xs text-mute">Alunos</p><p class="text-xl font-extrabold mt-1">0</p></div><div class="bd rounded-2xl bg-ink p-4"><p class="text-xs text-mute">Modulos</p><p class="text-xl font-extrabold mt-1">0</p></div><div class="bd rounded-2xl bg-ink p-4"><p class="text-xs text-mute">Certificados</p><p class="text-xl font-extrabold mt-1">Ativo</p></div></div></div></section>
-<section id="t-ext-cupons" class="hidden mt-6"><div class="l-card l-card bd rounded-3xl bg-card p-6 border-t-2 border-t-gold/40 border-t-2 border-t-gold/45"><h2 class="text-lg font-bold">Cupons Promocionais</h2><div class="grid sm:grid-cols-3 gap-3 mt-4"><input id="l-cupom-cod" class="bg-ink bd rounded-xl px-4 py-3 text-sm uppercase" placeholder="Ex: LIONU10"><input id="l-cupom-pct" type="number" class="bg-ink bd rounded-xl px-4 py-3 text-sm" placeholder="Desconto (%)"><button type="button" onclick="lionuAddCupom()" class="bg-gold text-ink font-bold rounded-xl py-3 text-sm">Criar Cupom</button></div><div id="l-cupons-list" class="mt-4 space-y-2"></div></div></section>
-<section id="t-ext-config" class="hidden mt-6"><div class="l-card l-card bd rounded-3xl bg-card p-6 border-t-2 border-t-gold/40 border-t-2 border-t-gold/45"><h2 class="text-lg font-bold">Configuracoes & Chave Pix</h2><div class="grid sm:grid-cols-2 gap-4 mt-4"><div><label class="text-xs text-mute">Nome da Marca</label><input id="l-cfg-marca" class="w-full bg-ink bd rounded-xl px-4 py-3 mt-1 text-sm" value="Lionu Oficial"></div><div><label class="text-xs text-mute">Chave Pix</label><input id="l-cfg-pix" class="w-full bg-ink bd rounded-xl px-4 py-3 mt-1 text-sm" placeholder="CPF, E-mail ou Aleatoria"></div></div><button type="button" onclick="lionuSaveCfg()" class="mt-4 bg-gold text-ink font-bold px-6 py-3 rounded-xl text-sm">Salvar</button><p id="l-cfg-msg" class="text-xs text-gold mt-2"></p></div></section>
+<section id="t-ext-recuperar" class="hidden mt-3 space-y-5">
+  <div class="flex items-center justify-between gap-3 px-1">
+    <div>
+      <span class="text-[10px] font-bold tracking-[0.2em] text-gold uppercase">AUTOMAÇÃO WHATSAPP</span>
+      <h2 class="text-2xl font-black text-white mt-0.5">Recuperar Pix</h2>
+    </div>
+    <button type="button" class="px-4 py-2.5 rounded-xl bg-gold hover:bg-gold2 text-ink font-black text-xs shrink-0">+ Nova Régua</button>
+  </div>
+  <div class="rounded-2xl bg-[#12110e] border border-gold/25 p-4 grid grid-cols-3 divide-x divide-white/10 text-center">
+    <div class="px-1"><span class="text-[10px] text-mute uppercase block">Pendentes</span><p id="rec-pend" class="text-base sm:text-lg font-black text-white mt-0.5">R$ 0,00</p><span id="rec-leads" class="text-[10px] text-mute">0 leads</span></div>
+    <div class="px-1"><span class="text-[10px] text-gold uppercase font-bold block">Recuperado</span><p id="rec-val" class="text-base sm:text-lg font-black text-gold mt-0.5">R$ 0,00</p><span id="rec-perc" class="text-[10px] text-gold">0%</span></div>
+    <div class="px-1"><span class="text-[10px] text-mute uppercase block">Conversão</span><p class="text-base sm:text-lg font-black text-emerald-400 mt-0.5">0,0%</p><span class="text-[10px] text-mute">Automática</span></div>
+  </div>
+  <div class="rounded-3xl bg-card/90 border border-white/10 p-5 space-y-4">
+    <div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-white">Timeline de Disparo</h3><span class="text-[11px] text-emerald-400 font-bold">● WhatsApp Oficial</span></div>
+    <div class="relative pl-6 border-l-2 border-gold/30 space-y-4">
+      <div class="relative bg-ink/80 border border-white/10 rounded-2xl p-3.5">
+        <span class="w-3 h-3 rounded-full bg-gold ring-4 ring-gold/15 absolute -left-[31px] top-4"></span>
+        <div class="flex items-center justify-between"><span class="text-[10px] font-bold uppercase text-gold">Etapa 1 · Após 5 min</span><input type="checkbox" checked class="accent-[#d4af37] w-4 h-4"></div>
+        <p class="text-xs font-bold text-white mt-1">Lembrete Copia e Cola</p>
+        <p class="text-[11px] text-mute mt-0.5">Envia o código Pix direto no WhatsApp antes de expirar.</p>
+      </div>
+      <div class="relative bg-ink/80 border border-white/10 rounded-2xl p-3.5">
+        <span class="w-3 h-3 rounded-full bg-gold/70 ring-4 ring-gold/10 absolute -left-[31px] top-4"></span>
+        <div class="flex items-center justify-between"><span class="text-[10px] font-bold uppercase text-gold">Etapa 2 · Após 30 min</span><input type="checkbox" class="accent-[#d4af37] w-4 h-4"></div>
+        <p class="text-xs font-bold text-white mt-1">Quebra de Objeção + Prova Social</p>
+        <p class="text-[11px] text-mute mt-0.5">Novo QR Code acompanhado de depoimento do produto.</p>
+      </div>
+      <div class="relative bg-ink/80 border border-white/10 rounded-2xl p-3.5">
+        <span class="w-3 h-3 rounded-full bg-white/30 ring-4 ring-white/5 absolute -left-[31px] top-4"></span>
+        <div class="flex items-center justify-between"><span class="text-[10px] font-bold uppercase text-mute">Etapa 3 · Após 24h</span><input type="checkbox" class="accent-[#d4af37] w-4 h-4"></div>
+        <p class="text-xs font-bold text-white mt-1">Oferta VIP de Encerramento</p>
+        <p class="text-[11px] text-mute mt-0.5">Última chamada com bônus exclusivo para fechar o pedido.</p>
+      </div>
+    </div>
+  </div>
+  <div class="rounded-3xl bg-card/90 border border-white/10 overflow-hidden">
+    <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between"><h3 class="text-sm font-bold text-white">Fila de Recuperação</h3><span id="rec-count" class="text-xs text-gold font-bold">0 pendentes</span></div>
+    <div id="rec-lista" class="p-8 text-center space-y-1.5">
+      <p class="text-sm font-bold text-white">Nenhum Pix pendente no momento</p>
+      <p class="text-xs text-mute max-w-xs mx-auto">Leads que gerarem Pix ou abandonarem o checkout entram automaticamente na régua.</p>
+    </div>
+  </div>
+</section>
+<section id="t-ext-assinaturas" class="hidden mt-3 space-y-5">
+  <div class="flex items-center justify-between gap-3 px-1">
+    <div>
+      <span class="text-[10px] font-bold tracking-[0.2em] text-gold uppercase">CLUBE & RECORRÊNCIA</span>
+      <h2 class="text-2xl font-black text-white mt-0.5">Assinaturas & MRR</h2>
+    </div>
+    <button type="button" class="px-4 py-2.5 rounded-xl bg-gold hover:bg-gold2 text-ink font-black text-xs shrink-0">+ Criar Plano</button>
+  </div>
+  <div class="rounded-3xl bg-gradient-to-br from-[#17140e] to-[#0c0c0c] border border-gold/30 p-5 space-y-4">
+    <div class="flex items-end justify-between gap-3">
+      <div><span class="text-[11px] text-mute">Receita Mensal Recorrente</span><p id="ass-mrr" class="text-3xl font-black text-gold mt-0.5">R$ 0,00</p></div>
+      <div class="flex gap-4 text-right text-xs">
+        <div><span class="text-[10px] text-mute uppercase block">Ativos</span><strong id="ass-ativos" class="text-white">0</strong></div>
+        <div><span class="text-[10px] text-mute uppercase block">Ticket</span><strong id="ass-ticket" class="text-white">R$ 0,00</strong></div>
+        <div><span class="text-[10px] text-mute uppercase block">Churn</span><strong id="ass-churn" class="text-emerald-400">0%</strong></div>
+      </div>
+    </div>
+    <div class="space-y-1.5">
+      <div class="flex justify-between text-[11px]"><span class="text-mute">Meta de MRR</span><span class="text-gold font-bold">0% de R$ 10.000,00</span></div>
+      <div class="w-full h-2 rounded-full bg-black/70 border border-white/5 overflow-hidden"><div class="h-full bg-gradient-to-r from-gold to-amber-300 rounded-full" style="width:4%"></div></div>
+    </div>
+  </div>
+  <div class="rounded-3xl bg-card/90 border border-white/10 p-5 space-y-3">
+    <div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-white">Planos de Assinatura</h3><span class="text-[11px] text-gold font-bold">0 ativos</span></div>
+    <div id="ass-planos-grid" class="rounded-2xl border border-dashed border-gold/30 bg-black/40 p-6 text-center space-y-1">
+      <p class="text-sm font-bold text-white">Nenhum plano recorrente criado</p>
+      <p class="text-xs text-mute">Configure cobranças mensais, trimestrais ou anuais com liberação automática na Área de Membros.</p>
+    </div>
+  </div>
+  <div class="rounded-3xl bg-card/90 border border-white/10 p-5 space-y-2.5">
+    <h3 class="text-sm font-extrabold text-white mb-2">Agenda de Renovações</h3>
+    <div class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/5"><span class="text-xs text-mute">Cobranças Hoje</span><span id="ass-hoje" class="text-xs font-bold text-gold">0 agendadas</span></div>
+    <div class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/5"><span class="text-xs text-mute">Próximos 7 dias</span><span id="ass-7dias" class="text-xs font-bold text-white">0 agendadas</span></div>
+    <div class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/5"><span class="text-xs text-mute">Falhas no Cartão / Pix</span><span id="ass-falhas" class="text-xs font-bold text-red-400">0 pendentes</span></div>
+  </div>
+</section>
+<section id="t-ext-marketplace" class="hidden mt-3 space-y-4">
+  <div class="flex items-center justify-between gap-3 px-1">
+    <h2 class="text-2xl font-black text-white tracking-tight">Marketplace</h2>
+    <button type="button" onclick="lionuOpenModalProd?.()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gold hover:bg-gold2 text-ink font-black text-xs shrink-0 shadow-lg shadow-gold/20"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Publicar Oferta</span></button>
+  </div>
+  <div class="rounded-3xl bg-gradient-to-br from-[#1b1710] via-[#12100c] to-[#0b0b0b] border border-gold/40 p-4 sm:p-5 shadow-xl space-y-4">
+    <span class="text-[10px] font-bold tracking-[0.18em] text-gold uppercase block">CURADORIA LIONU BLACK · TOP CONVERSÃO DO MÊS</span>
+    <div class="flex items-center gap-3.5">
+      <div class="w-16 h-16 rounded-2xl bg-black/70 border border-gold/35 flex items-center justify-center shrink-0"><svg class="w-9 h-9 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+      <div class="min-w-0">
+        <h3 class="text-lg sm:text-xl font-black text-white leading-tight">Protocolo Escala 10X</h3>
+        <div class="inline-flex items-center gap-1.5 mt-1.5 px-2.5 py-1 rounded-full bg-gold/15 border border-gold/35 text-[11px] font-extrabold text-gold">60% COMISSÃO · R$ 297,00</div>
+      </div>
+    </div>
+    <button type="button" onclick="lionuOpenMktProd?.()" class="w-full py-3 rounded-xl bg-gold hover:bg-gold2 text-ink font-black text-xs tracking-wide shadow-lg shadow-gold/15 transition">Afiliar-se em 1 Clique</button>
+  </div>
+  <div class="relative">
+    <svg class="w-4 h-4 text-mute absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="mkt-busca" type="text" placeholder="Buscar produto, produtor ou nicho..." class="w-full bg-card border border-white/10 focus:border-gold/50 rounded-2xl pl-11 pr-4 py-3 text-xs text-white outline-none">
+  </div>
+  <div class="flex items-center gap-2 overflow-x-auto pb-1">
+    <button type="button" class="px-4 py-1.5 rounded-full text-xs font-bold bg-gold text-ink whitespace-nowrap">Todos</button>
+    <button type="button" class="px-3.5 py-1.5 rounded-full text-xs bg-card bd text-mute whitespace-nowrap">Em Alta</button>
+    <button type="button" class="px-3.5 py-1.5 rounded-full text-xs bg-card bd text-mute whitespace-nowrap">Maior Comissão</button>
+    <button type="button" class="px-3.5 py-1.5 rounded-full text-xs bg-card bd text-mute whitespace-nowrap">Ticket Alto</button>
+    <button type="button" class="px-3.5 py-1.5 rounded-full text-xs bg-card bd text-mute whitespace-nowrap">SaaS & IA</button>
+  </div>
+  <div id="mkt-grid-curado" class="grid grid-cols-2 sm:grid-cols-3 gap-3"><div class="rounded-2xl bg-[#13120f] border border-white/10 hover:border-gold/40 p-3 flex flex-col justify-between space-y-2.5 transition"><svg viewBox="0 0 120 80" class="w-full h-24 rounded-xl bg-[#0c0b09] border border-gold/20"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3d479"/><stop offset="100%" stop-color="#8c6814"/></linearGradient></defs><polygon points="60,12 94,30 60,48 26,30" fill="none" stroke="url(#g1)" stroke-width="2.2"/><polygon points="26,30 60,48 60,70 26,52" fill="rgba(212,175,55,.12)" stroke="url(#g1)" stroke-width="1.8"/><polygon points="94,30 60,48 60,70 94,52" fill="rgba(212,175,55,.22)" stroke="url(#g1)" stroke-width="1.8"/></svg><div><h4 class="text-xs font-extrabold text-white leading-snug line-clamp-2">Maestria em Tráfego Pago</h4><span class="text-[11px] text-mute block mt-0.5">@lionuoficial</span></div><div class="space-y-2"><span class="inline-block px-2.5 py-1 rounded-full bg-gold text-ink font-black text-[10px]">Comissão até R$ 178,20</span><div class="text-gold text-[10px] tracking-widest">★★★★★</div><button type="button" onclick="lionuOpenMktProd?.()" class="w-full py-2 rounded-xl border border-gold/50 hover:bg-gold hover:text-ink text-gold text-xs font-bold transition">Ver Oferta</button></div></div><div class="rounded-2xl bg-[#13120f] border border-white/10 hover:border-gold/40 p-3 flex flex-col justify-between space-y-2.5 transition"><svg viewBox="0 0 120 80" class="w-full h-24 rounded-xl bg-[#0c0b09] border border-gold/20"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3d479"/><stop offset="100%" stop-color="#8c6814"/></linearGradient></defs><polygon points="60,12 94,30 60,48 26,30" fill="none" stroke="url(#g1)" stroke-width="2.2"/><polygon points="26,30 60,48 60,70 26,52" fill="rgba(212,175,55,.12)" stroke="url(#g1)" stroke-width="1.8"/><polygon points="94,30 60,48 60,70 94,52" fill="rgba(212,175,55,.22)" stroke="url(#g1)" stroke-width="1.8"/></svg><div><h4 class="text-xs font-extrabold text-white leading-snug line-clamp-2">Framework SaaS Zero to Hero</h4><span class="text-[11px] text-mute block mt-0.5">@lionublack</span></div><div class="space-y-2"><span class="inline-block px-2.5 py-1 rounded-full bg-gold text-ink font-black text-[10px]">Comissão até R$ 497,00</span><div class="text-gold text-[10px] tracking-widest">★★★★★</div><button type="button" onclick="lionuOpenMktProd?.()" class="w-full py-2 rounded-xl border border-gold/50 hover:bg-gold hover:text-ink text-gold text-xs font-bold transition">Ver Oferta</button></div></div><div class="rounded-2xl bg-[#13120f] border border-white/10 hover:border-gold/40 p-3 flex flex-col justify-between space-y-2.5 transition"><svg viewBox="0 0 120 80" class="w-full h-24 rounded-xl bg-[#0c0b09] border border-gold/20"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3d479"/><stop offset="100%" stop-color="#8c6814"/></linearGradient></defs><polygon points="60,12 94,30 60,48 26,30" fill="none" stroke="url(#g1)" stroke-width="2.2"/><polygon points="26,30 60,48 60,70 26,52" fill="rgba(212,175,55,.12)" stroke="url(#g1)" stroke-width="1.8"/><polygon points="94,30 60,48 60,70 94,52" fill="rgba(212,175,55,.22)" stroke="url(#g1)" stroke-width="1.8"/></svg><div><h4 class="text-xs font-extrabold text-white leading-snug line-clamp-2">Método Copy de Alta Escala</h4><span class="text-[11px] text-mute block mt-0.5">@lionupro</span></div><div class="space-y-2"><span class="inline-block px-2.5 py-1 rounded-full bg-gold text-ink font-black text-[10px]">Comissão até R$ 238,00</span><div class="text-gold text-[10px] tracking-widest">★★★★★</div><button type="button" onclick="lionuOpenMktProd?.()" class="w-full py-2 rounded-xl border border-gold/50 hover:bg-gold hover:text-ink text-gold text-xs font-bold transition">Ver Oferta</button></div></div><div class="rounded-2xl bg-[#13120f] border border-white/10 hover:border-gold/40 p-3 flex flex-col justify-between space-y-2.5 transition"><svg viewBox="0 0 120 80" class="w-full h-24 rounded-xl bg-[#0c0b09] border border-gold/20"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3d479"/><stop offset="100%" stop-color="#8c6814"/></linearGradient></defs><polygon points="60,12 94,30 60,48 26,30" fill="none" stroke="url(#g1)" stroke-width="2.2"/><polygon points="26,30 60,48 60,70 26,52" fill="rgba(212,175,55,.12)" stroke="url(#g1)" stroke-width="1.8"/><polygon points="94,30 60,48 60,70 94,52" fill="rgba(212,175,55,.22)" stroke="url(#g1)" stroke-width="1.8"/></svg><div><h4 class="text-xs font-extrabold text-white leading-snug line-clamp-2">Clube Private Automação</h4><span class="text-[11px] text-mute block mt-0.5">@lionuelite</span></div><div class="space-y-2"><span class="inline-block px-2.5 py-1 rounded-full bg-gold text-ink font-black text-[10px]">Comissão até R$ 358,20</span><div class="text-gold text-[10px] tracking-widest">★★★★★</div><button type="button" onclick="lionuOpenMktProd?.()" class="w-full py-2 rounded-xl border border-gold/50 hover:bg-gold hover:text-ink text-gold text-xs font-bold transition">Ver Oferta</button></div></div></div>
+  <div id="mkt-grid" class="hidden"></div>
+</section>
+<section id="t-ext-relatorios" class="hidden mt-4 space-y-5">
+  <div class="l-card rounded-3xl bg-gradient-to-br from-[#17140e] via-[#11100d] to-[#0b0b0b] border border-gold/30 p-5 shadow-xl space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold">BUSINESS INTELLIGENCE</span>
+        <h2 class="text-2xl font-black text-white mt-1">Relatórios & Performance</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="flex bg-black/60 border border-white/10 p-1 rounded-xl">
+          <button type="button" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-gold text-ink">7D</button>
+          <button type="button" class="px-3 py-1 rounded-lg text-xs text-mute">30D</button>
+          <button type="button" class="px-3 py-1 rounded-lg text-xs text-mute">12M</button>
+        </div>
+        <button type="button" class="px-3.5 py-2 rounded-xl bg-gold/10 border border-gold/40 text-gold text-xs font-extrabold">Exportar CSV</button>
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-2.5 pt-3 border-t border-white/10">
+      <div class="bg-black/40 border border-white/5 rounded-2xl p-3"><p class="text-[10px] text-mute uppercase">Ticket Médio</p><p class="text-sm font-black text-white mt-0.5">R$ 0,00</p></div>
+      <div class="bg-black/40 border border-white/5 rounded-2xl p-3"><p class="text-[10px] text-mute uppercase">Reembolso</p><p class="text-sm font-black text-emerald-400 mt-0.5">0,0%</p></div>
+      <div class="bg-black/40 border border-white/5 rounded-2xl p-3"><p class="text-[10px] text-mute uppercase">Aprovação Pix</p><p class="text-sm font-black text-gold mt-0.5">100%</p></div>
+    </div>
+  </div>
+
+  <div class="l-card rounded-3xl bg-[#12100c] border border-gold/35 p-6 space-y-5">
+    <div class="flex items-center justify-between">
+      <div><h3 class="text-sm font-extrabold">Curva de Faturamento</h3><p class="text-[11px] text-mute">Receita líquida nos últimos 7 dias</p></div>
+      <p id="rel-fat-periodo" class="text-lg font-black text-gold">R$ 0,00</p>
+    </div>
+    <div id="rel-chart-bars" class="grid grid-cols-7 gap-2.5 items-end h-32 pt-4 px-2 border-b border-white/10">
+      <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full max-w-[26px] h-1.5 rounded-t-lg bg-gold/25"></div><span class="text-[10px] text-mute">Seg</span></div>
+      <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full max-w-[26px] h-1.5 rounded-t-lg bg-gold/25"></div><span class="text-[10px] text-mute">Ter</span></div>
+      <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full max-w-[26px] h-1.5 rounded-t-lg bg-gold/25"></div><span class="text-[10px] text-mute">Qua</span></div>
+      <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full max-w-[26px] h-1.5 rounded-t-lg bg-gold/25"></div><span class="text-[10px] text-mute">Qui</span></div>
+      <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full max-w-[26px] h-1.5 rounded-t-lg bg-gold/25"></div><span class="text-[10px] text-mute">Sex</span></div>
+      <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full max-w-[26px] h-1.5 rounded-t-lg bg-gold/25"></div><span class="text-[10px] text-mute">Sáb</span></div>
+      <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full max-w-[26px] h-1.5 rounded-t-lg bg-gold/25"></div><span class="text-[10px] text-mute">Dom</span></div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <div class="lg:col-span-7 l-card rounded-3xl bg-card p-6 space-y-4">
+      <div class="flex items-center justify-between"><h3 class="text-sm font-extrabold">Funil de Conversão</h3><span id="rel-conv-geral" class="text-xs font-bold text-gold">0,0%</span></div>
+      <div class="space-y-3 text-xs">
+        <div><div class="flex justify-between mb-1"><span class="text-mute">Visitas no Checkout</span><span id="rel-visitas" class="font-bold">0</span></div><div class="h-2 rounded-full bg-ink border border-white/10"><div class="h-full bg-white/30 rounded-full" style="width:0%"></div></div></div>
+        <div><div class="flex justify-between mb-1"><span class="text-mute">Pix / Cartão Gerados</span><span id="rel-iniciados" class="font-bold">0</span></div><div class="h-2 rounded-full bg-ink border border-white/10"><div class="h-full bg-gold/60 rounded-full" style="width:0%"></div></div></div>
+        <div><div class="flex justify-between mb-1"><span class="text-mute">Vendas Aprovadas</span><span id="rel-pagos" class="font-bold text-gold">0</span></div><div class="h-2 rounded-full bg-ink border border-white/10"><div class="h-full bg-gold rounded-full" style="width:0%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 l-card rounded-3xl bg-card p-6 space-y-3 text-xs">
+      <h3 class="text-sm font-extrabold">Eficiência & Pagamentos</h3>
+      <div class="p-3.5 rounded-2xl bg-ink border border-white/10 flex justify-between"><span class="text-mute">Ticket Médio</span><span id="rel-ticket" class="font-black text-white">R$ 0,00</span></div>
+      <div class="p-3.5 rounded-2xl bg-ink border border-white/10 flex justify-between"><span class="text-mute">Aprovação Pix</span><span id="rel-pix-pct" class="font-black text-gold">0% (R$ 0,00)</span></div>
+      <div class="p-3.5 rounded-2xl bg-ink border border-white/10 flex justify-between"><span class="text-mute">Aprovação Cartão</span><span id="rel-card-pct" class="font-black text-white/80">0% (R$ 0,00)</span></div>
+    </div>
+  </div>
+</section>
+<section id="t-ext-integracoes" class="hidden mt-6 space-y-5 max-w-3xl mx-auto">
+  <div class="l-card rounded-3xl bg-gradient-to-br from-[#17140e] via-[#11100d] to-[#0b0b0b] border border-gold/30 p-5 shadow-xl flex items-start justify-between gap-3">
+    <div>
+      <span class="text-[10px] font-bold tracking-[0.2em] text-gold uppercase">ECOSSISTEMA & TRACKING</span>
+      <h2 class="text-2xl font-black text-white mt-1">Integrações</h2>
+      <p class="text-xs text-mute mt-1">Conecte pixels server-side, WhatsApp e webhooks em tempo real.</p>
+    </div>
+    <span id="int-ativas-badge" class="px-3 py-1.5 rounded-full text-xs font-extrabold text-gold bg-gold/10 border border-gold/30 shrink-0">0 ativas</span>
+  </div>
+
+  <div class="flex gap-2 overflow-x-auto pb-1">
+    <button type="button" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-gold text-ink whitespace-nowrap">Todas</button>
+    <button type="button" class="px-3.5 py-1.5 rounded-full text-xs bg-card border border-white/10 text-mute whitespace-nowrap">Pixels & Ads</button>
+    <button type="button" class="px-3.5 py-1.5 rounded-full text-xs bg-card border border-white/10 text-mute whitespace-nowrap">Mensagens</button>
+    <button type="button" class="px-3.5 py-1.5 rounded-full text-xs bg-card border border-white/10 text-mute whitespace-nowrap">Webhooks</button>
+  </div>
+
+  <div class="rounded-3xl bg-card border border-white/10 divide-y divide-white/10 overflow-hidden">
+    <div class="p-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-ink border border-gold/35 flex items-center justify-center text-gold shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </div>
+        <div class="min-w-0"><p class="text-sm font-extrabold truncate">Meta Pixel & CAPI</p><p class="text-[11px] text-mute truncate">Rastreamento server-side Facebook e Instagram</p></div>
+      </div>
+      <button type="button" class="px-3.5 py-2 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-extrabold shrink-0">Conectar</button>
+    </div>
+
+    <div class="p-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-ink border border-gold/35 flex items-center justify-center text-gold shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <div class="min-w-0"><p class="text-sm font-extrabold truncate">WhatsApp API</p><p class="text-[11px] text-mute truncate">Envio automático de Pix e acesso ao curso</p></div>
+      </div>
+      <button type="button" class="px-3.5 py-2 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-extrabold shrink-0">Conectar</button>
+    </div>
+
+    <div class="p-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-ink border border-gold/35 flex items-center justify-center text-gold shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="min-w-0"><p class="text-sm font-extrabold truncate">Webhooks & n8n</p><p class="text-[11px] text-mute truncate">Disparo JSON em tempo real por evento</p></div>
+      </div>
+      <button type="button" class="px-3.5 py-2 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-extrabold shrink-0">Configurar</button>
+    </div>
+
+    <div class="p-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-ink border border-gold/35 flex items-center justify-center text-gold shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M3 3v18h18M7 14l4-4 4 4 5-5"/></svg>
+        </div>
+        <div class="min-w-0"><p class="text-sm font-extrabold truncate">Google Ads & TikTok</p><p class="text-[11px] text-mute truncate">Tags globais de conversão e campanhas</p></div>
+      </div>
+      <button type="button" class="px-3.5 py-2 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-extrabold shrink-0">Vincular</button>
+    </div>
+  </div>
+</section>
+<section id="t-ext-indique" class="hidden mt-6 space-y-6 max-w-3xl mx-auto">
+  <div class="text-center space-y-2 pt-2">
+    <span class="inline-block px-3 py-1 rounded-full border border-gold/40 bg-gold/10 text-[10px] uppercase tracking-[0.25em] text-gold font-extrabold">Programa de Sócios • 10% Vitalício</span>
+    <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Indique e Ganhe</h2>
+    <p class="text-xs text-mute max-w-md mx-auto">Compartilhe seu passe de convite e receba 10% das taxas geradas pelas vendas dos produtores convidados.</p>
+  </div>
+
+  <div class="l-card relative rounded-3xl bg-gradient-to-br from-[#17140e] via-[#11100d] to-[#0b0b0b] border border-gold/35 p-5 sm:p-6 shadow-xl">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-dashed border-gold/30">
+      <div class="min-w-0">
+        <span class="text-[10px] uppercase tracking-wider text-mute font-bold block">Passe Oficial de Indicação</span>
+        <p id="ind-link" class="text-xs font-mono text-gold truncate mt-1">https://github.io</p>
+      </div>
+      <button type="button" onclick="navigator.clipboard?.writeText(document.getElementById('ind-link').textContent)" class="px-5 py-2.5 rounded-full bg-gold text-ink font-black text-xs shrink-0">Copiar Passe</button>
+    </div>
+
+    <div class="grid grid-cols-3 gap-2 pt-4 text-center">
+      <div><p id="ind-total" class="text-xl font-black">0</p><span class="text-[10px] text-mute uppercase">Convidados</span></div>
+      <div class="border-x border-white/10"><p id="ind-ativos" class="text-xl font-black text-gold">0</p><span class="text-[10px] text-mute uppercase">Vendendo</span></div>
+      <div><p id="ind-ganho" class="text-xl font-black text-emerald-400">R$ 0,00</p><span class="text-[10px] text-mute uppercase">Comissões</span></div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3 gap-2.5 text-left">
+    <div class="rounded-2xl bg-card/60 border border-white/10 p-3.5"><span class="text-xs font-black text-gold">01.</span><p class="text-xs font-bold mt-1">Envie o Passe</p><p class="text-[10px] text-mute mt-0.5">Compartilhe com infoprodutores.</p></div>
+    <div class="rounded-2xl bg-card/60 border border-white/10 p-3.5"><span class="text-xs font-black text-gold">02.</span><p class="text-xs font-bold mt-1">Eles Vendem</p><p class="text-[10px] text-mute mt-0.5">Sem custo extra para ninguém.</p></div>
+    <div class="rounded-2xl bg-card/60 border border-white/10 p-3.5"><span class="text-xs font-black text-gold">03.</span><p class="text-xs font-bold mt-1">Saque via Pix</p><p class="text-[10px] text-mute mt-0.5">Repasse automático na carteira.</p></div>
+  </div>
+
+  <div class="space-y-2">
+    <div class="flex items-center justify-between px-1"><span class="text-xs font-bold text-white/90">Histórico de Indicados</span><span id="ind-count-badge" class="text-[11px] text-mute">0 registros</span></div>
+    <div id="ind-lista" class="rounded-2xl border-2 border-dashed border-gold/30 bg-black/40 p-7 text-center space-y-1.5"><p class="text-sm font-bold text-white">Nenhum produtor indicado ainda</p><p class="text-xs text-mute">Compartilhe seu Passe Oficial acima para ganhar 10% vitalício sobre as taxas.</p></div>
+  </div>
+</section>
+<section id="t-ext-membros" class="hidden mt-6 space-y-6">
+  <div class="l-card rounded-3xl bg-gradient-to-br from-[#17140e] via-[#11100d] to-[#0b0b0b] border border-gold/30 p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold">Portal Educacional</span>
+      <h2 class="text-2xl font-extrabold mt-0.5">Área de Membros</h2>
+      <p class="text-xs text-mute mt-1">Organize módulos, vídeo-aulas, materiais complementares e certificados.</p>
+    </div>
+    <div class="flex gap-2 shrink-0">
+      <button type="button" class="px-4 py-3 rounded-xl bg-ink border border-gold/40 text-gold text-xs font-bold">Ver Portal</button>
+      <button type="button" class="px-4 py-3 rounded-xl bg-gradient-to-r from-[#e5c158] to-[#aa821c] text-ink text-xs font-black">+ Novo Módulo</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <div class="lg:col-span-7 l-card rounded-3xl bg-card p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div><h3 class="text-sm font-extrabold">Grade de Módulos & Aulas</h3><p class="text-[11px] text-mute">0 módulos • 0 aulas publicadas</p></div>
+        <select id="mb-prod-sel" class="bg-ink border border-white/10 rounded-xl px-3 py-2 text-xs text-gold font-semibold"><option>Selecione o produto...</option></select>
+      </div>
+      <div id="mb-modulos-lista" class="rounded-2xl border-2 border-dashed border-gold/35 bg-ink/70 p-8 text-center space-y-2">
+        <div class="w-10 h-10 mx-auto rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m10 8 5 3-5 3V8z"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <p class="text-sm font-bold">Nenhum módulo criado ainda</p>
+        <p class="text-xs text-mute max-w-xs mx-auto">Adicione seu primeiro módulo e suba aulas via YouTube, Vimeo, Panda Video ou arquivo PDF.</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 space-y-4">
+      <div class="l-card rounded-3xl bg-card p-6 space-y-3">
+        <div class="flex items-center justify-between"><h3 class="text-sm font-extrabold">Alunos & Acessos</h3><span id="mb-alunos-count" class="text-xs font-bold text-gold">0 ativos</span></div>
+        <p class="text-xs text-mute">Libere acesso manual para mentorados ou acompanhe o progresso da turma.</p>
+        <button type="button" class="w-full py-2.5 rounded-xl bg-ink border border-white/15 hover:border-gold/50 text-xs font-bold text-white">+ Liberar Acesso Manual</button>
+      </div>
+
+      <div class="l-card rounded-3xl bg-card p-6 space-y-3 text-xs">
+        <h3 class="text-sm font-extrabold">Recursos da Experiência</h3>
+        <label class="flex items-center justify-between p-3 rounded-xl bg-ink border border-white/10"><span class="font-semibold">Certificado Automático (100%)</span><input type="checkbox" checked class="accent-[#d4af37]"></label>
+        <label class="flex items-center justify-between p-3 rounded-xl bg-ink border border-white/10"><span class="font-semibold">Área de Comentários nas Aulas</span><input type="checkbox" checked class="accent-[#d4af37]"></label>
+        <label class="flex items-center justify-between p-3 rounded-xl bg-ink border border-white/10"><span class="font-semibold">Liberação Programada (Drip)</span><input type="checkbox" class="accent-[#d4af37]"></label>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="t-ext-cupons" class="hidden mt-6 space-y-5 max-w-3xl mx-auto">
+  <div class="l-card rounded-3xl bg-gradient-to-br from-[#17140e] via-[#11100d] to-[#0b0b0b] border border-gold/30 p-5 shadow-xl">
+    <div class="flex items-start justify-between gap-3">
+    <div>
+      <span class="text-[10px] font-bold tracking-[0.2em] text-gold uppercase">CONVERSÃO & PARCERIAS</span>
+      <h2 class="text-2xl font-black text-white mt-1">Cupons & Afiliados</h2>
+      <p class="text-xs text-mute mt-1">Crie códigos promocionais e gerencie comissões de parceiros.</p>
+    </div>
+    <span id="cup-count" class="px-3 py-1.5 rounded-full text-xs font-extrabold text-gold bg-gold/10 border border-gold/30 shrink-0">0 ativos</span>
+    </div>
+    <div class="grid grid-cols-3 gap-2.5 mt-4 pt-4 border-t border-white/10"><div class="bg-black/40 border border-white/5 rounded-2xl p-3"><p class="text-[10px] text-mute uppercase">Uso Hoje</p><p class="text-sm font-black text-white mt-0.5">0</p></div><div class="bg-black/40 border border-white/5 rounded-2xl p-3"><p class="text-[10px] text-mute uppercase">Afiliados</p><p class="text-sm font-black text-gold mt-0.5">Aberto</p></div><div class="bg-black/40 border border-white/5 rounded-2xl p-3"><p class="text-[10px] text-mute uppercase">Cookie</p><p class="text-sm font-black text-emerald-400 mt-0.5">60 dias</p></div></div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-1.5 bg-card border border-white/10 p-1 rounded-2xl">
+    <button type="button" onclick="lionuTabCupAf('cup',this)" class="ca-tab py-2.5 rounded-xl text-xs font-black bg-gold text-ink">Cupons de Desconto</button>
+    <button type="button" onclick="lionuTabCupAf('af',this)" class="ca-tab py-2.5 rounded-xl text-xs font-bold text-mute">Programa de Afiliados</button>
+  </div>
+
+  <div id="ca-sec-cup" class="ca-sec space-y-4">
+    <div class="rounded-3xl bg-card border border-white/10 p-4 space-y-3">
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="l-cupom-cod" type="text" placeholder="CÓDIGO (EX: VIP20)" class="bg-ink border border-white/10 rounded-xl px-3.5 py-3 text-xs uppercase font-extrabold">
+        <input id="l-cupom-pct" type="number" placeholder="Desconto (%)" class="bg-ink border border-white/10 rounded-xl px-3.5 py-3 text-xs">
+      </div>
+      <div class="flex gap-2">
+        <input id="l-cupom-lim" type="number" placeholder="Limite de usos (opcional)" class="flex-1 bg-ink border border-white/10 rounded-xl px-3.5 py-2.5 text-xs">
+        <button type="button" onclick="lionuAddCupom?.()" class="px-5 py-2.5 rounded-xl bg-gold text-ink font-black text-xs shrink-0">+ Criar Cupom</button>
+      </div>
+    </div>
+    <div id="l-cupom-list" class="rounded-2xl border-2 border-dashed border-gold/30 bg-black/40 p-8 text-center space-y-2"><div class="w-10 h-10 mx-auto rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg></div><p class="text-sm font-bold text-white">Nenhum cupom ativo</p><p class="text-xs text-mute">Crie um código acima para aumentar a conversão no checkout.</p></div>
+  </div>
+
+  <div id="ca-sec-af" class="ca-sec hidden space-y-4">
+    <div class="rounded-2xl bg-card border border-white/10 divide-y divide-white/10 text-xs overflow-hidden">
+      <label class="p-4 flex items-center justify-between cursor-pointer"><span class="font-bold">Afiliação Aberta no Marketplace</span><input id="af-ativo" type="checkbox" class="accent-[#d4af37] w-4 h-4"></label>
+      <div class="p-4 flex items-center justify-between"><span class="text-mute font-medium">Comissão Padrão (%)</span><input id="af-comissao" type="number" value="40" class="w-16 text-right bg-ink border border-white/10 rounded-lg px-2 py-1 font-black text-gold"></div>
+      <div class="p-4 flex items-center justify-between"><span class="text-mute font-medium">Duração do Cookie</span><select id="af-cookie" class="bg-ink border border-white/10 rounded-lg px-2.5 py-1 font-bold text-white"><option>60 dias</option><option>30 dias</option><option>Eterno</option></select></div>
+      <div class="p-4 flex items-center justify-between"><span class="text-mute font-medium">Afiliados Ativos / Vendas</span><span class="font-extrabold"><span id="af-total">0</span> • <span id="af-vendas" class="text-emerald-400">R$ 0,00</span></span></div>
+    </div>
+  </div>
+</section>
+<script>window.lionuTabCupAf=function(t,b){document.querySelectorAll(".ca-sec").forEach(s=>s.classList.add("hidden"));document.getElementById("ca-sec-"+t)?.classList.remove("hidden");document.querySelectorAll(".ca-tab").forEach(x=>{x.classList.remove("bg-gold","text-ink","font-black");x.classList.add("text-mute","font-bold");});b.classList.remove("text-mute","font-bold");b.classList.add("bg-gold","text-ink","font-black");};</script>
+<section id="t-ext-config" class="hidden mt-6 space-y-6 max-w-3xl mx-auto">
+  <div class="flex items-center justify-between px-1">
+    <div>
+      <h2 class="text-2xl font-black tracking-tight">Configurações</h2>
+      <p class="text-xs text-mute">Preferências da conta, verificação e segurança</p>
+    </div>
+    <button type="button" class="px-4 py-2 rounded-full bg-gold text-ink font-black text-xs">Salvar</button>
+  </div>
+
+  <div class="flex items-center gap-4 px-1">
+    <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-[#aa821c] to-[#e5c158] p-0.5 shrink-0">
+      <div class="w-full h-full rounded-full bg-ink flex items-center justify-center text-gold font-black text-xl">L</div>
+    </div>
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center gap-2"><p id="cfg-nome-top" class="text-base font-extrabold truncate">Produtor Lionu</p><span class="px-2 py-0.5 rounded-md bg-gold/15 text-gold text-[10px] font-bold">PRO</span></div>
+      <p class="text-xs text-mute truncate">Verificação de identidade pendente para saques ilimitados</p>
+    </div>
+  </div>
+
+  <div class="space-y-2">
+    <span class="text-[11px] uppercase tracking-wider text-gold font-bold px-1">Identidade & Fiscal</span>
+    <div class="rounded-2xl bg-card border border-white/10 divide-y divide-white/10 overflow-hidden text-xs">
+      <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"><span class="text-mute font-medium">Nome / Razão Social</span><input id="cfg-nome" type="text" placeholder="Seu nome completo" class="bg-transparent sm:text-right font-bold text-white outline-none w-full sm:w-64"></div>
+      <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"><span class="text-mute font-medium">CPF ou CNPJ</span><input id="cfg-doc" type="text" placeholder="000.000.000-00" class="bg-transparent sm:text-right font-bold text-white outline-none w-full sm:w-64"></div>
+      <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"><span class="text-mute font-medium">E-mail de Acesso</span><input id="cfg-email" type="email" placeholder="contato@lionu.com.br" class="bg-transparent sm:text-right font-bold text-white outline-none w-full sm:w-64"></div>
+      <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"><span class="text-mute font-medium">WhatsApp</span><input id="cfg-tel" type="text" placeholder="(00) 00000-0000" class="bg-transparent sm:text-right font-bold text-white outline-none w-full sm:w-64"></div>
+    </div>
+  </div>
+
+  <div class="space-y-2">
+    <span class="text-[11px] uppercase tracking-wider text-gold font-bold px-1">Alertas & Segurança</span>
+    <div class="rounded-2xl bg-card border border-white/10 divide-y divide-white/10 overflow-hidden text-xs">
+      <label class="p-4 flex items-center justify-between cursor-pointer"><span class="font-semibold">Som de venda aprovada</span><input type="checkbox" checked class="accent-[#d4af37] w-4 h-4"></label>
+      <label class="p-4 flex items-center justify-between cursor-pointer"><span class="font-semibold">Notificar Pix gerado</span><input type="checkbox" checked class="accent-[#d4af37] w-4 h-4"></label>
+      <div class="p-4 flex items-center justify-between gap-3"><span class="font-semibold">Alterar senha</span><input type="password" placeholder="Nova senha..." class="bg-ink border border-white/10 rounded-lg px-3 py-1.5 text-xs w-40"></div>
+    </div>
+  </div>
+</section>
 </div></div>
 <script>
 (function(){
@@ -720,11 +1182,11 @@ function draw(i){const d=D[i];cnt($('#rev'),d.r);$('#cv').textContent=d.c;$('#vd
 $('#bars').innerHTML=d.b.map(h=>'<div class="bar flex-1 rounded-t-lg bg-gold/90" style="height:4%" data-h="'+h+'"></div>').join('');
 requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#bars .bar').forEach(b=>b.style.height=b.dataset.h+'%')));
 $$('.pt').forEach((t,j)=>{t.className='pt px-3 py-2 rounded-lg '+(j==i?'bg-gold text-ink font-bold':'text-mute')})}
-$$('.pt').forEach(t=>t.onclick=()=>draw(+t.dataset.p));draw(0);
+$$('.pt').forEach(t=>t.onclick=()=>draw(+t.dataset.p));//draw(0);
 const M=['Venda aprovada · Produto exemplo · R$ 97,00','Pix confirmado · Mentoria exemplo · R$ 297,00','Venda recuperada · E-book exemplo · R$ 47,00'];let k=0;
-const tx=$('#toast');setInterval(()=>{tx.style.opacity=0;setTimeout(()=>{k=(k+1)%M.length;$('#tt').textContent=M[k];tx.style.opacity=1},300)},3500);
+const tx=$('#toast');if(tx)setInterval(()=>{tx.style.opacity=0;setTimeout(()=>{k=(k+1)%M.length;$('#tt').textContent=M[k];tx.style.opacity=1},300)},3500);
 const R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:2});
-function sim(){const p=+$('#pr').value,q=+$('#qt').value,g=p*q,f=g*.05+q;$('#prv').textContent=R(p);$('#qtv').textContent=q;$('#gr').textContent=R(g);$('#fe').textContent='− '+R(f);$('#nt').textContent=R(g-f)}
+function sim(){const rp=+$('#pr').value,rq=+$('#qt').value,p=rp===0?0:Math.round(Math.pow(10,(rp/1000)*9)),q=rq===0?1:Math.round(Math.pow(10,(rq/1000)*9)),g=p*q,f=p===0?0:(g*.0599+q),n=Math.max(0,g-f);$('#prv').textContent=R(p);$('#qtv').textContent=q.toLocaleString('pt-BR');$('#gr').textContent=R(g);$('#fe').textContent='- '+R(f);$('#nt').textContent=R(n);}
 $('#pr').oninput=sim;$('#qt').oninput=sim;sim();
 /* ===== LOGIN: cole aqui a Project URL e a chave anon public do Supabase ===== */
 const SUPABASE_URL='https://aznatzcwnsvvrmxdvarh.supabase.co',SUPABASE_ANON='sb_publishable_1rX6x_6BmUxXGlKaGx9HNw_j8iNi-ih';
@@ -1230,5 +1692,105 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 </script>
+<div id="lionu-modal-prod" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md p-3 sm:p-5 flex items-center justify-center">
+  <div class="w-full max-w-xl rounded-3xl bg-[#11100d] border border-gold/40 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+    <div class="px-5 py-4 bg-gradient-to-r from-[#1d180e] to-[#11100d] border-b border-white/10 flex items-center justify-between shrink-0">
+      <div><span class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold block">Estúdio de Criação</span><h3 class="text-base font-extrabold">Novo Infoproduto</h3></div>
+      <button type="button" onclick="document.getElementById('lionu-modal-prod').classList.add('hidden')" class="w-8 h-8 rounded-xl bg-white/5 text-mute font-bold">✕</button>
+    </div>
+    <div class="px-5 pt-3 pb-2 border-b border-white/10 flex gap-1.5 overflow-x-auto shrink-0 bg-[#0d0c0a]">
+      <button type="button" onclick="lionuTabProd('geral',this)" class="mp-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gold text-ink whitespace-nowrap">Geral & Capa</button>
+      <button type="button" onclick="lionuTabProd('oferta',this)" class="mp-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-mute whitespace-nowrap">Preço & Bump</button>
+      <button type="button" onclick="lionuTabProd('entrega',this)" class="mp-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-mute whitespace-nowrap">Entrega</button>
+      <button type="button" onclick="lionuTabProd('afiliados',this)" class="mp-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-mute whitespace-nowrap">Afiliados & Pixel</button>
+    </div>
+    <div class="p-5 overflow-y-auto space-y-4 flex-1">
+      <div id="mp-sec-geral" class="mp-sec space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="p-3 rounded-2xl bg-gold/10 border border-gold text-left"><p class="text-xs font-bold text-gold">Curso em Vídeo</p><p class="text-[10px] text-mute">Módulos e aulas</p></button>
+          <button type="button" class="p-3 rounded-2xl bg-ink border border-white/10 text-left"><p class="text-xs font-bold">E-book / Arquivo</p><p class="text-[10px] text-mute">PDF ou pack</p></button>
+          <button type="button" class="p-3 rounded-2xl bg-ink border border-white/10 text-left"><p class="text-xs font-bold">Mentoria VIP</p><p class="text-[10px] text-mute">Acompanhamento</p></button>
+          <button type="button" class="p-3 rounded-2xl bg-ink border border-white/10 text-left"><p class="text-xs font-bold">Comunidade</p><p class="text-[10px] text-mute">Recorrente</p></button>
+        </div>
+        <input id="mp-nome" type="text" placeholder="Título do infoproduto" class="w-full bg-ink border border-white/10 rounded-xl px-4 py-3 text-xs">
+        <div class="grid grid-cols-2 gap-2"><select class="bg-ink border border-white/10 rounded-xl px-3 py-2.5 text-xs"><option>Marketing & Vendas</option><option>Finanças</option><option>Negócios</option><option>Tecnologia & IA</option></select><input type="text" placeholder="WhatsApp Suporte" class="bg-ink border border-white/10 rounded-xl px-3 py-2.5 text-xs"></div>
+        <textarea id="mp-desc" rows="2" placeholder="Descrição exibida no checkout..." class="w-full bg-ink border border-white/10 rounded-xl px-4 py-2 text-xs"></textarea>
+        <label class="flex items-center justify-between rounded-2xl border border-dashed border-gold/40 bg-ink p-3 cursor-pointer"><span class="text-xs font-bold text-gold">Capa Vertical (1000×1500px)</span><span class="px-3 py-1 rounded-lg bg-gold/15 text-gold text-[11px] font-bold">Escolher</span><input type="file" accept="image/*" class="hidden"></label>
+      </div>
+      <div id="mp-sec-oferta" class="mp-sec hidden space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <div><span class="text-[10px] text-mute">Preço De</span><input id="mp-de" type="text" placeholder="R$ 0,00" class="w-full bg-ink border border-white/10 rounded-xl px-3 py-2.5 text-xs mt-1"></div>
+          <div><span class="text-[10px] text-gold font-bold">Preço Por *</span><input id="mp-por" type="text" placeholder="R$ 0,00" class="w-full bg-ink border border-gold/50 rounded-xl px-3 py-2.5 text-xs mt-1"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2"><select class="bg-ink border border-white/10 rounded-xl px-3 py-2.5 text-xs"><option>Pagamento Único</option><option>Assinatura Mensal</option><option>Assinatura Anual</option></select><select class="bg-ink border border-white/10 rounded-xl px-3 py-2.5 text-xs"><option>Garantia: 7 dias</option><option>Garantia: 15 dias</option><option>Garantia: 30 dias</option></select></div>
+        <div class="rounded-2xl bg-ink border border-gold/30 p-3.5 space-y-2"><div class="flex justify-between"><span class="text-xs font-bold text-gold">Order Bump no Checkout</span><input type="checkbox" class="accent-[#d4af37]"></div><input type="text" placeholder="Oferta extra de 1 clique no checkout..." class="w-full bg-card border border-white/10 rounded-xl px-3 py-2 text-xs"></div>
+      </div>
+      <div id="mp-sec-entrega" class="mp-sec hidden space-y-3">
+        <div class="rounded-2xl bg-ink border border-white/10 p-4 space-y-2.5">
+          <label class="flex justify-between text-xs font-bold"><span>Área de Membros Lionu</span><input type="radio" name="mp-ent" checked class="accent-[#d4af37]"></label>
+          <label class="flex justify-between text-xs font-bold"><span>Link Externo / Arquivo</span><input type="radio" name="mp-ent" class="accent-[#d4af37]"></label>
+          <input type="url" placeholder="URL de entrega ou página de obrigado" class="w-full bg-card border border-white/10 rounded-xl px-3 py-2.5 text-xs">
+        </div>
+      </div>
+      <div id="mp-sec-afiliados" class="mp-sec hidden space-y-3">
+        <div class="rounded-2xl bg-ink border border-gold/30 p-3.5 space-y-2.5">
+          <label class="flex justify-between text-xs font-bold text-gold"><span>Publicar no Marketplace</span><input type="checkbox" class="accent-[#d4af37]"></label>
+          <div class="grid grid-cols-2 gap-2"><input type="number" value="40" placeholder="Comissão %" class="bg-card border border-white/10 rounded-xl px-3 py-2 text-xs"><select class="bg-card border border-white/10 rounded-xl px-3 py-2 text-xs"><option>Aprovação 1-Clique</option><option>Aprovação Manual</option></select></div>
+        </div>
+        <input type="text" placeholder="ID Pixel Meta Ads" class="w-full bg-ink border border-white/10 rounded-xl px-3.5 py-2.5 text-xs">
+        <input type="text" placeholder="ID Tag Google / TikTok" class="w-full bg-ink border border-white/10 rounded-xl px-3.5 py-2.5 text-xs">
+      </div>
+    </div>
+    <div class="px-5 py-3.5 bg-[#0d0c0a] border-t border-white/10 flex gap-2.5 shrink-0">
+      <button type="button" onclick="document.getElementById('lionu-modal-prod').classList.add('hidden')" class="w-1/3 py-3 rounded-xl bg-white/5 text-xs font-bold text-mute">Cancelar</button>
+      <button type="button" class="w-2/3 py-3 rounded-xl bg-gradient-to-r from-[#e5c158] to-[#aa821c] text-ink font-black text-xs" onclick="window._salvarProdLionu()">Criar Produto & Link</button>
+    </div>
+  </div>
+</div>
+<script>
+window.lionuOpenModalProd=function(){document.getElementById("lionu-modal-prod")?.classList.remove("hidden");};
+window.lionuTabProd=function(id,btn){document.querySelectorAll(".mp-sec").forEach(s=>s.classList.add("hidden"));document.getElementById("mp-sec-"+id)?.classList.remove("hidden");document.querySelectorAll(".mp-tab").forEach(b=>{b.classList.remove("bg-gold","text-ink","font-extrabold");b.classList.add("bg-white/5","text-mute");});btn.classList.remove("bg-white/5","text-mute");btn.classList.add("bg-gold","text-ink","font-extrabold");};
+</script>
+
+<div id="lionu-modal-mkt" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+  <div class="w-full max-w-lg rounded-3xl bg-[#12110e] border border-gold/45 shadow-2xl overflow-hidden my-auto">
+    <div class="p-5 bg-gradient-to-r from-[#211b10] to-card border-b border-gold/25 flex items-center justify-between">
+      <div><span id="mkt-det-cat" class="text-[10px] uppercase tracking-[0.2em] text-gold font-bold">Produto Verificado</span><h3 id="mkt-det-titulo" class="text-lg font-extrabold">Nome do Produto</h3></div>
+      <button type="button" onclick="document.getElementById('lionu-modal-mkt').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/5 text-mute font-bold">✕</button>
+    </div>
+
+    <div class="p-5 space-y-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-ink bd p-3.5"><span class="text-[10px] text-mute uppercase">Preço Final</span><p id="mkt-det-preco" class="text-lg font-black mt-0.5">R$ 0,00</p></div>
+        <div class="rounded-2xl bg-gold/10 border border-gold/40 p-3.5"><span class="text-[10px] text-gold uppercase font-bold">Sua Comissão</span><p id="mkt-det-comissao" class="text-lg font-black text-gold mt-0.5">R$ 0,00 (0%)</p></div>
+      </div>
+
+      <div class="rounded-2xl bg-ink bd p-4 space-y-2 text-xs">
+        <div class="flex justify-between"><span class="text-mute">Produtor:</span><span id="mkt-det-produtor" class="font-bold">—</span></div>
+        <div class="flex justify-between"><span class="text-mute">Atribuição & Cookie:</span><span class="font-semibold text-gold">Último Clique • 60 dias</span></div>
+        <div class="flex justify-between"><span class="text-mute">Material de Apoio:</span><a id="mkt-det-drive" href="#" class="text-gold underline font-semibold">Acessar Criativos</a></div>
+      </div>
+
+      <div id="mkt-det-links" class="space-y-2">
+        <label class="text-[10px] uppercase text-gold font-bold">Seu Link Exclusivo de Afiliado</label>
+        <div class="flex gap-2">
+          <input id="mkt-det-url" type="text" readonly value="https://github.io..." class="flex-1 bg-ink bd rounded-xl px-3 py-2.5 text-[11px] text-mute">
+          <button type="button" onclick="navigator.clipboard?.writeText(document.getElementById('mkt-det-url').value)" class="px-4 py-2.5 rounded-xl bg-gold text-ink font-extrabold text-xs">Copiar Link</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 bg-card border-t border-white/10 flex gap-2.5">
+      <a id="mkt-det-pv" href="#" target="_blank" class="w-1/2 py-3 rounded-xl bg-ink bd text-center text-xs font-bold">Ver Página de Vendas</a>
+      <button type="button" class="w-1/2 py-3 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#b59025] text-ink font-extrabold text-xs">Afiliar-se Agora</button>
+    </div>
+  </div>
+</div>
+<script>window.lionuOpenMktProd=function(){document.getElementById("lionu-modal-mkt")?.classList.remove("hidden");};</script>
+<script src="lionu-mod1.js"></script>
+<script src="lionu-mod2.js"></script>
+<script src="lionu-mod3.js"></script>
+<script src="lionu-links.js"></script>
+<script src="lionu-config.js"></script>
 </body>
 </html>
